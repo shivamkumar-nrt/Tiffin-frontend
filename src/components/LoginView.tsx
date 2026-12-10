@@ -13,7 +13,7 @@ import BurnText from '@/components/BurnText';
 import { SITE } from '@/lib/site';
 
 const HERO_IMG =
-  'https://images.unsplash.com/photo-1546833999-b9f581a1996d?q=80&w=1800&auto=format&fit=crop';
+  'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1800&auto=format&fit=crop';
 
 const inputCls =
   'w-full h-10 pl-10 pr-3 bg-ink-900 border border-stone-300 rounded-sm text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 transition-colors';
@@ -121,7 +121,7 @@ export const LoginView: React.FC = () => {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={HERO_IMG}
-          alt="Home-style Indian thali with dal, sabzi, rice and roti"
+          alt="Warm, softly lit restaurant dining room"
           className="rd-kenburns absolute inset-0 w-full h-full object-cover"
           fetchPriority="high"
         />
