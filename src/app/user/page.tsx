@@ -397,7 +397,33 @@ export default function UserDashboardPage() {
           </Link>
         </div>
 
-        <div className="overflow-x-auto">
+        {/* Phones: compact cards instead of a wide table */}
+        <ul className="sm:hidden divide-y divide-stone-100">
+          {stats?.recentRequests && stats.recentRequests.length > 0 ? (
+            stats.recentRequests.map((req) => (
+              <li key={req.id} className="px-4 py-3 flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="text-sm font-medium text-stone-900 truncate">{req.comboName ? req.comboName : `${req.tiffinType === 'HALF' ? 'Half' : 'Full'} thali`}</p>
+                  <p className="text-[11px] text-stone-500 mt-0.5 font-mono whitespace-nowrap">{req.serviceDate}</p>
+                  {(req.rejectionReason || req.specialInstructions) && (
+                    <p className="text-[11px] text-stone-500 mt-0.5 line-clamp-2">{req.rejectionReason || req.specialInstructions}</p>
+                  )}
+                </div>
+                <span className={`shrink-0 px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                  req.status === 'APPROVED' ? 'bg-green-100 text-green-800' :
+                  req.status === 'PENDING' ? 'bg-amber-100 text-amber-800' :
+                  req.status === 'REJECTED' ? 'bg-red-100 text-red-800' : 'bg-stone-100 text-stone-600'
+                }`}>
+                  {req.status}
+                </span>
+              </li>
+            ))
+          ) : (
+            <li className="text-center py-6 text-stone-400 text-xs">No requests submitted yet.</li>
+          )}
+        </ul>
+
+        <div className="hidden sm:block overflow-x-auto">
           <table className="w-full min-w-[650px] text-left text-xs">
             <thead className="bg-stone-50 text-stone-700 uppercase font-bold text-[10px] border-b border-stone-200">
               <tr>
@@ -412,7 +438,7 @@ export default function UserDashboardPage() {
               {stats?.recentRequests && stats.recentRequests.length > 0 ? (
                 stats.recentRequests.map((req) => (
                   <tr key={req.id} className="hover:bg-stone-50/70 transition">
-                    <td className="py-3 px-4 font-bold text-stone-900">{req.serviceDate}</td>
+                    <td className="py-3 px-4 font-bold text-stone-900 whitespace-nowrap">{req.serviceDate}</td>
                     <td className="py-3 px-4">
                       <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-gold-100 text-gold-800">
                         {req.comboName ? req.comboName : req.tiffinType}

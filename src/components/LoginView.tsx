@@ -104,7 +104,7 @@ export const LoginView: React.FC<{ initialMode?: 'LOGIN' | 'SIGNUP' }> = ({ init
   };
 
   return (
-    <div className="fixed inset-0 z-40 overflow-hidden grid grid-cols-1 grid-rows-[auto_minmax(0,1fr)] lg:grid-rows-1 lg:grid-cols-12 bg-ink-900">
+    <div className="fixed inset-0 z-40 overflow-y-auto overscroll-none lg:overflow-hidden grid grid-cols-1 grid-rows-[minmax(10.5rem,1fr)_auto] lg:grid-rows-1 lg:grid-cols-12 bg-black">
       <ThemeToggle className="absolute top-3 right-3 z-50" />
       {loading && (
         <Loader
@@ -116,7 +116,7 @@ export const LoginView: React.FC<{ initialMode?: 'LOGIN' | 'SIGNUP' }> = ({ init
       {/* Left: full-bleed food photo with dark overlay (always dark tokens inside) */}
       <aside
         data-theme="dark"
-        className="lg:col-span-7 relative overflow-hidden min-h-0 text-white flex flex-col justify-between p-5 sm:p-8 lg:p-12 h-44 sm:h-56 lg:h-auto"
+        className="lg:col-span-7 relative overflow-hidden min-h-0 text-white flex flex-col justify-between p-5 pb-9 sm:p-8 sm:pb-12 lg:p-12"
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
@@ -173,10 +173,10 @@ export const LoginView: React.FC<{ initialMode?: 'LOGIN' | 'SIGNUP' }> = ({ init
       </aside>
 
       {/* Right: auth form */}
-      <main className="lg:col-span-5 bg-ink-900 border-l border-stone-200 p-5 sm:p-8 lg:p-12 flex flex-col justify-center overflow-y-auto min-h-0">
-        <div key={mode} className="rd-stagger max-w-sm w-full mx-auto space-y-6">
+      <main className="lg:col-span-5 relative z-10 -mt-4 lg:mt-0 rounded-t-2xl lg:rounded-none bg-ink-900 lg:border-l border-stone-200 px-5 pt-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:px-8 sm:pt-8 lg:p-12 flex flex-col lg:justify-center lg:overflow-y-auto min-h-0">
+        <div key={mode} className="rd-stagger max-w-sm w-full mx-auto space-y-5 lg:space-y-6">
           <div>
-            <h2 className="font-display text-3xl text-stone-900">
+            <h2 className="font-display text-2xl sm:text-3xl text-stone-900">
               {mode === 'LOGIN' ? 'Sign in to NetDine' : 'Create your account'}
             </h2>
             <p className="text-sm text-stone-500 mt-1.5">
@@ -284,7 +284,14 @@ export const LoginView: React.FC<{ initialMode?: 'LOGIN' | 'SIGNUP' }> = ({ init
             </form>
           )}
 
-          <p className="text-xs text-stone-500">
+          <p className="text-sm text-stone-500 text-center">
+            {mode === 'LOGIN' ? 'New to NetDine? ' : 'Already have an account? '}
+            <button type="button" onClick={() => switchMode(mode === 'LOGIN' ? 'SIGNUP' : 'LOGIN')} className="text-gold-600 font-medium underline underline-offset-2">
+              {mode === 'LOGIN' ? 'Create a free account' : 'Sign in'}
+            </button>
+          </p>
+
+          <p className="text-xs text-stone-500 text-center">
             Need help? Call <a href={SITE.phoneHref} className="text-stone-900 underline underline-offset-2">{SITE.phone}</a> or{' '}
             <a href={SITE.whatsappHref} target="_blank" rel="noopener noreferrer" className="text-stone-900 underline underline-offset-2">WhatsApp us</a>.
           </p>

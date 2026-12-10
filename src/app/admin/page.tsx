@@ -100,17 +100,17 @@ export default function AdminDashboardPage() {
             Monitor pending approvals, daily consumption, outstanding balances & payments.
           </p>
         </div>
-        <div className="flex items-center space-x-2">
+        <div className="grid grid-cols-2 sm:flex items-center gap-2">
           <Link
             href="/admin/requests"
-            className="px-4 py-2 bg-ink-900/70 hover:bg-ink-700 backdrop-blur-md border border-gold-300/60 rounded-xl text-xs font-bold text-gold-900 transition flex items-center space-x-1.5"
+            className="rd-accent px-4 py-2.5 bg-[#8a05ff] hover:bg-[#7400db] rounded-sm text-xs font-semibold text-white transition flex items-center justify-center gap-1.5 whitespace-nowrap"
           >
             <ClipboardList className="w-4 h-4" />
             <span>Manage Requests</span>
           </Link>
           <Link
             href="/admin/combos"
-            className="px-4 py-2 bg-ink-850 text-gold-700 hover:bg-gold-50 rounded-xl text-xs font-bold shadow-sm transition flex items-center space-x-1.5"
+            className="px-4 py-2.5 border border-white/30 hover:bg-white/10 text-white rounded-sm text-xs font-semibold transition flex items-center justify-center gap-1.5 whitespace-nowrap"
           >
             <PackageCheck className="w-4 h-4" />
             <span>Combos & Thalis</span>
@@ -211,18 +211,18 @@ export default function AdminDashboardPage() {
             {stats?.recentPendingRequests && stats.recentPendingRequests.length > 0 ? (
               <div className="divide-y divide-stone-100">
                 {stats.recentPendingRequests.map((req) => (
-                  <div key={req.id} className="py-3 flex items-center justify-between gap-4 hover:bg-stone-50/60 p-2 rounded-xl transition">
+                  <div key={req.id} className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 hover:bg-stone-50/60 p-2 rounded-xl transition">
                     <div className="min-w-0">
-                      <div className="flex items-center space-x-2">
-                        <span className="text-xs font-bold text-stone-900">{req.userName}</span>
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <span className="text-sm sm:text-xs font-bold text-stone-900">{req.userName}</span>
                         <span className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full ${
                           req.tiffinType === 'FULL' ? 'bg-gold-100 text-gold-800' : 'bg-amber-100 text-amber-800'
                         }`}>
                           {req.comboName ? req.comboName : req.tiffinType}
                         </span>
                       </div>
-                      <div className="text-[11px] text-stone-500 mt-0.5">
-                        Date: <span className="font-semibold text-stone-700">{req.serviceDate}</span> • {req.userEmail}
+                      <div className="text-[11px] text-stone-500 mt-0.5 truncate">
+                        Date: <span className="font-semibold text-stone-700 whitespace-nowrap">{req.serviceDate}</span> • {req.userEmail}
                       </div>
                       {req.specialInstructions && (
                         <div className="text-[11px] text-amber-700 bg-amber-50 px-2 py-0.5 rounded mt-1 inline-block">
@@ -231,11 +231,11 @@ export default function AdminDashboardPage() {
                       )}
                     </div>
 
-                    <div className="flex items-center space-x-2 flex-shrink-0">
+                    <div className="grid grid-cols-2 sm:flex items-center gap-2 flex-shrink-0">
                       <button
                         onClick={() => handleApprove(req.id)}
                         disabled={actionLoading === req.id}
-                        className="px-3 py-1.5 bg-gold-500 hover:bg-gold-400 text-white rounded-lg text-xs font-bold transition flex items-center space-x-1 disabled:opacity-50"
+                        className="px-3 py-2 sm:py-1.5 bg-gold-500 hover:bg-gold-400 text-white rounded-lg text-xs font-bold transition flex items-center justify-center gap-1 disabled:opacity-50"
                       >
                         <CheckCircle className="w-3.5 h-3.5" />
                         <span>Approve</span>
@@ -243,7 +243,7 @@ export default function AdminDashboardPage() {
                       <button
                         onClick={() => handleReject(req.id)}
                         disabled={actionLoading === req.id}
-                        className="px-3 py-1.5 bg-stone-100 hover:bg-red-50 hover:text-red-700 text-stone-700 rounded-lg text-xs font-bold transition flex items-center space-x-1 disabled:opacity-50"
+                        className="px-3 py-2 sm:py-1.5 bg-stone-100 hover:bg-red-50 hover:text-red-700 text-stone-700 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1 disabled:opacity-50"
                       >
                         <XCircle className="w-3.5 h-3.5" />
                         <span>Reject</span>

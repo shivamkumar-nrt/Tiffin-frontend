@@ -25,7 +25,7 @@ export const Navbar: React.FC = () => {
       <div className="w-full px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-14 items-center">
           {/* Brand & Mobile Hamburger & Collapse Button */}
-          <div className="flex items-center space-x-2 sm:space-x-3">
+          <div className="flex items-center gap-1.5 sm:gap-3 min-w-0">
             {user && (
               <>
                 {/* Mobile Menu Toggle Button */}
@@ -54,9 +54,9 @@ export const Navbar: React.FC = () => {
               </>
             )}
 
-            <Link href={isAdmin ? '/admin' : '/user'} className="flex items-center space-x-2.5 group">
+            <Link href={isAdmin ? '/admin' : '/user'} className="flex items-center group shrink-0">
               <div className="flex items-center gap-2.5">
-                <BrandLogo className="h-8 w-auto" priority />
+                <BrandLogo className="h-7 sm:h-8 w-auto shrink-0" priority />
                 <span className="hidden sm:block text-[10px] uppercase text-stone-400 border-l border-stone-200 pl-2.5">
                   {isAdmin ? 'Admin Console' : 'Customer Portal'}
                 </span>
@@ -66,13 +66,16 @@ export const Navbar: React.FC = () => {
 
           {/* User Info & Actions */}
           {user && (
-            <div className="flex items-center space-x-2 sm:space-x-4">
+            <div className="flex items-center gap-0.5 sm:gap-3 shrink-0">
               {/* Outstanding Balance Pill for User */}
               {!isAdmin && (
-                <div className="flex items-center space-x-1.5 px-2.5 py-1 border border-stone-200 rounded-sm text-xs text-stone-500">
-                  <CreditCard strokeWidth={1.75} className="w-3.5 h-3.5 text-stone-400" />
-                  <span className="hidden xs:inline">Due</span>
-                  <span className="font-mono text-stone-900 font-medium">Rs. {Number(user.outstandingBalance || 0).toFixed(2)}</span>
+                <div className="flex items-center gap-1.5 px-2 sm:px-2.5 py-1 mr-1 sm:mr-0 border border-stone-200 rounded-sm text-xs text-stone-500 whitespace-nowrap">
+                  <CreditCard strokeWidth={1.75} className="hidden sm:block w-3.5 h-3.5 text-stone-400" />
+                  <span className="hidden sm:inline">Due</span>
+                  <span className="font-mono text-stone-900 font-medium">
+                    <span className="sm:hidden">₹{Math.round(Number(user.outstandingBalance || 0))}</span>
+                    <span className="hidden sm:inline">Rs. {Number(user.outstandingBalance || 0).toFixed(2)}</span>
+                  </span>
                 </div>
               )}
 
@@ -83,7 +86,7 @@ export const Navbar: React.FC = () => {
               <NotificationBell />
 
               {/* User Profile Tag */}
-              <div className="flex items-center space-x-2.5 pl-2 sm:pl-3 border-l border-stone-200">
+              <div className="hidden sm:flex items-center space-x-2.5 pl-3 border-l border-stone-200">
                 <div className="w-7 h-7 rounded-full bg-gold-500 flex items-center justify-center text-white font-medium text-xs">
                   {user.fullName ? user.fullName.charAt(0).toUpperCase() : 'U'}
                 </div>
