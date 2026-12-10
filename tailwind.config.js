@@ -21,15 +21,18 @@ const full = (c) => {
 };
 
 const LIGHT = {
-  // Render-style light: white surfaces, neutral greys, violet accent.
+  // Render-style light: pure neutral greys (Render's gray scale), white surfaces, purple accent.
   // ink-850/900 = card & glass (white), ink-800/700 = hover tints, ink-950 = near-black chips
-  ink: { 700: '#efeaf8', 800: '#f6f4fa', 850: '#ffffff', 900: '#ffffff', 950: '#0b0a10' },
-  // "gold" is the app's accent token name; it now holds the violet accent scale.
+  ink: { 700: '#f0f0f0', 800: '#fafafa', 850: '#ffffff', 900: '#ffffff', 950: '#0d0d0d' },
+  // "gold" is the app's accent token name; it holds Render's purple scale (500 = #8a05ff).
   gold: {
-    50: '#f7f1ff', 100: '#efe2ff', 200: '#dcc3ff', 300: '#c096ff', 400: '#a35dff',
-    500: '#8a05ff', 600: '#7400dc', 700: '#5f00b5', 800: '#4b008f', 900: '#3a006e', 950: '#230045',
+    50: '#f4f0ff', 100: '#e7dbff', 200: '#d1b8ff', 300: '#c29eff', 400: '#aa77fd',
+    500: '#8a05ff', 600: '#7a04e2', 700: '#5c00b0', 800: '#48008c', 900: '#2a0052', 950: '#1c0037',
   },
-  stone: pick(base.zinc),
+  stone: {
+    50: '#fafafa', 100: '#f0f0f0', 200: '#e3e3e3', 300: '#c7c7c7', 400: '#8f8f8f',
+    500: '#6b6b6b', 600: '#4d4d4d', 700: '#272727', 800: '#141414', 900: '#0d0d0d', 950: '#000000',
+  },
   amber: pick(base.amber),
   green: pick(base.green),
   red: pick(base.red),
@@ -42,15 +45,15 @@ const LIGHT = {
 
 // Dark theme: the same scales inverted (50 = deepest surface, 900 = lightest text).
 const DARK = {
-  ink: { 700: '#24222c', 800: '#1a1920', 850: '#131217', 900: '#0e0d12', 950: '#060609' },
+  ink: { 700: '#272727', 800: '#1a1a1a', 850: '#141414', 900: '#0d0d0d', 950: '#000000' },
   gold: {
-    50: '#160e26', 100: '#1f1338', 200: '#32205c', 300: '#b88aff', 400: '#a066ff',
-    500: '#8a05ff', 600: '#ad7aff', 700: '#c4a0ff', 800: '#dbc6ff', 900: '#efe6ff', 950: '#faf7ff',
+    50: '#1c0037', 100: '#2a0052', 200: '#48008c', 300: '#c29eff', 400: '#aa77fd',
+    500: '#8a05ff', 600: '#aa77fd', 700: '#c29eff', 800: '#d1b8ff', 900: '#e7dbff', 950: '#f4f0ff',
   },
-  stone: full({
-    50: '#111114', 100: '#18181c', 200: '#26262c', 300: '#3a3a42', 400: '#71717a',
-    500: '#a1a1aa', 600: '#babac3', 700: '#d4d4d8', 800: '#e4e4e7', 900: '#f4f4f5', 950: '#fafafa',
-  }),
+  stone: {
+    50: '#141414', 100: '#1a1a1a', 200: '#272727', 300: '#3a3a3a', 400: '#6b6b6b',
+    500: '#8f8f8f', 600: '#b3b3b3', 700: '#c7c7c7', 800: '#e3e3e3', 900: '#f0f0f0', 950: '#ffffff',
+  },
   amber: full({
     50: '#2a1d05', 100: '#3a2808', 200: '#5c4210', 300: '#b8801a', 400: '#fbbf24',
     500: '#f59e0b', 600: '#fbbf24', 700: '#fcd34d', 800: '#fde68a', 900: '#fef3c7', 950: '#2a1c04',
@@ -113,10 +116,22 @@ module.exports = {
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
+    // Render-style geometry: near-square corners, flat surfaces, medium-weight type.
+    borderRadius: {
+      none: '0', sm: '2px', DEFAULT: '2px', md: '3px', lg: '4px', xl: '4px', '2xl': '6px', '3xl': '8px', full: '9999px',
+    },
+    boxShadow: {
+      sm: 'none', DEFAULT: 'none', md: 'none', lg: 'none',
+      xl: '0 8px 24px -12px rgb(0 0 0 / 0.18)',
+      '2xl': '0 16px 48px -16px rgb(0 0 0 / 0.28)',
+      inner: 'none', none: 'none',
+      gold: 'none',
+    },
     extend: {
       colors,
-      boxShadow: {
-        gold: '0 10px 40px -12px rgba(138, 5, 255, 0.35)',
+      fontWeight: { extrabold: '600', black: '600' },
+      fontFamily: {
+        mono: ['var(--font-mono)', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
     },
   },

@@ -118,7 +118,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
             return (
               <motion.div
                 key={toast.id}
-                initial={{ opacity: 0, y: -20, scale: 0.95 }}
+                initial={{ opacity: 0, y: -8, scale: 1 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.2 } }}
                 className={`pointer-events-auto rounded-2xl border p-4 shadow-xl flex items-start space-x-3 backdrop-blur-xl ${getBorderAndBg()}`}

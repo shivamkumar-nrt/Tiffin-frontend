@@ -5,6 +5,7 @@ import { badRequest } from '../http';
 import { num } from '../serialize';
 import { fmtDate, fmtLong } from '../time';
 import { balancesFor } from './balance';
+import { NETDINE_LOGO_PNG_BASE64 } from '../brandLogo';
 
 export type ExportFormat = 'csv' | 'pdf';
 export const MY_TYPES = ['records', 'requests', 'payments', 'invoices'] as const;
@@ -310,12 +311,15 @@ export function toCsv(t: Table): Uint8Array {
 
 // ------------------------------------------------------------------ PDF
 
-const GOLD = rgb(0.79, 0.54, 0.02);
-const GOLD_BG = rgb(1, 0.965, 0.82);
-const DARK = rgb(0.4, 0.26, 0.06);
-const TEXT = rgb(0.16, 0.14, 0.12);
-const MUTED = rgb(0.45, 0.42, 0.38);
-const LINE = rgb(0.92, 0.86, 0.68);
+// NetDine brand palette (Render-style neutrals + purple accent)
+const GOLD = rgb(138 / 255, 5 / 255, 1); // accent purple #8a05ff
+const GOLD_BG = rgb(244 / 255, 240 / 255, 1); // #f4f0ff
+const DARK = rgb(13 / 255, 13 / 255, 13 / 255); // #0d0d0d
+const TEXT = rgb(39 / 255, 39 / 255, 39 / 255); // #272727
+const MUTED = rgb(107 / 255, 107 / 255, 107 / 255); // #6b6b6b
+const LINE = rgb(227 / 255, 227 / 255, 227 / 255); // #e3e3e3
+const HEAD_BG = rgb(250 / 255, 250 / 255, 250 / 255); // #fafafa
+const ZEBRA = rgb(252 / 255, 252 / 255, 252 / 255);
 
 const safe = (s: string) => s.replace(/[^\x20-\x7E -ÿ]/g, '?');
 
@@ -352,6 +356,10 @@ export async function toPdf(t: Table): Promise<Uint8Array> {
   doc.setTitle(t.title);
   const reg = await doc.embedFont(StandardFonts.Helvetica);
   const bold = await doc.embedFont(StandardFonts.HelveticaBold);
+  const mono = await doc.embedFont(StandardFonts.Courier);
+  const logo = await doc.embedPng(NETDINE_LOGO_PNG_BASE64);
+  doc.setAuthor('NetDine');
+  doc.setProducer('NetDine');
 
   const W = t.landscape ? 841.89 : 595.28;
   const H = t.landscape ? 595.28 : 841.89;
@@ -371,25 +379,29 @@ export async function toPdf(t: Table): Promise<Uint8Array> {
   const newPage = (first: boolean) => {
     page = doc.addPage([W, H]);
     pages.push(page);
+    // thin accent bar across the top of every page
+    page.drawRectangle({ x: 0, y: H - 3, width: W, height: 3, color: GOLD });
     y = H - 36;
     if (first) {
-      page.drawText('TIFFIN SYSTEM', { x: MX, y: y - 14, size: 16, font: bold, color: GOLD });
-      page.drawText(safe(t.title), { x: MX, y: y - 36, size: 13, font: bold, color: DARK });
+      const lh = 28;
+      const lw = (logo.width / logo.height) * lh;
+      page.drawImage(logo, { x: MX, y: y - lh + 6, width: lw, height: lh });
+      const stamp = safe(`GENERATED ${fmtLong(new Date())}`.toUpperCase());
+      page.drawText(stamp, { x: W - MX - mono.widthOfTextAtSize(stamp, 7.5), y: y - 10, size: 7.5, font: mono, color: MUTED });
+      page.drawText(safe(t.title), { x: MX, y: y - 46, size: 15, font: bold, color: DARK });
       const sub = wrap(t.subtitle, reg, 8.5, tableW);
-      sub.forEach((l, i) => page.drawText(l, { x: MX, y: y - 51 - i * 11, size: 8.5, font: reg, color: MUTED }));
-      y -= 62 + sub.length * 11;
-      page.drawLine({ start: { x: MX, y: y + 6 }, end: { x: W - MX, y: y + 6 }, thickness: 1, color: GOLD });
+      sub.forEach((l, i) => page.drawText(l, { x: MX, y: y - 61 - i * 11, size: 8.5, font: reg, color: MUTED }));
+      y -= 72 + sub.length * 11;
+      page.drawLine({ start: { x: MX, y: y + 6 }, end: { x: W - MX, y: y + 6 }, thickness: 0.8, color: LINE });
       y -= 8;
     }
-    // header row
-    page.drawRectangle({ x: MX, y: y - 20, width: tableW, height: 20, color: GOLD_BG, borderColor: LINE, borderWidth: 0.6 });
+    // header row (mono uppercase labels)
+    page.drawRectangle({ x: MX, y: y - 20, width: tableW, height: 20, color: HEAD_BG, borderColor: LINE, borderWidth: 0.6 });
     t.cols.forEach((c, i) => {
-      const label = safe(c.label);
-      if (c.align === 'right') {
-        page.drawText(label, { x: xs[i] + widths[i] - PAD - bold.widthOfTextAtSize(label, FS), y: y - 13, size: FS, font: bold, color: DARK });
-      } else {
-        page.drawText(label, { x: xs[i] + PAD, y: y - 13, size: FS, font: bold, color: DARK });
-      }
+      const label = safe(c.label.toUpperCase());
+      const lw = mono.widthOfTextAtSize(label, 7.5);
+      const x = c.align === 'right' ? xs[i] + widths[i] - PAD - lw : xs[i] + PAD;
+      page.drawText(label, { x, y: y - 13, size: 7.5, font: mono, color: MUTED });
     });
     y -= 20;
   };
@@ -405,7 +417,7 @@ export async function toPdf(t: Table): Promise<Uint8Array> {
     const cells = row.map((v, i) => wrap(v, reg, FS, widths[i] - PAD * 2));
     const h = Math.max(...cells.map((c) => c.length)) * 10.5 + 8;
     if (y - h < 60) newPage(false);
-    if (ri % 2 === 1) page!.drawRectangle({ x: MX, y: y - h, width: tableW, height: h, color: rgb(1, 0.99, 0.95) });
+    if (ri % 2 === 1) page!.drawRectangle({ x: MX, y: y - h, width: tableW, height: h, color: ZEBRA });
     page!.drawLine({ start: { x: MX, y: y - h }, end: { x: W - MX, y: y - h }, thickness: 0.4, color: LINE });
     cells.forEach((lines, i) => {
       lines.forEach((l, li) => {
@@ -435,8 +447,12 @@ export async function toPdf(t: Table): Promise<Uint8Array> {
 
   // footer: page numbers
   pages.forEach((p, i) => {
-    const txt = `Page ${i + 1} of ${pages.length}  |  Computer-generated report, no signature required`;
-    p.drawText(txt, { x: (W - reg.widthOfTextAtSize(txt, 7.5)) / 2, y: 22, size: 7.5, font: reg, color: MUTED });
+    p.drawLine({ start: { x: MX, y: 34 }, end: { x: W - MX, y: 34 }, thickness: 0.5, color: LINE });
+    p.drawText('NetDine', { x: MX, y: 22, size: 7.5, font: bold, color: DARK });
+    const note = 'Computer-generated report, no signature required';
+    p.drawText(note, { x: (W - reg.widthOfTextAtSize(note, 7.5)) / 2, y: 22, size: 7.5, font: reg, color: MUTED });
+    const pg = `PAGE ${i + 1} / ${pages.length}`;
+    p.drawText(pg, { x: W - MX - mono.widthOfTextAtSize(pg, 7.5), y: 22, size: 7.5, font: mono, color: MUTED });
   });
 
   return doc.save();

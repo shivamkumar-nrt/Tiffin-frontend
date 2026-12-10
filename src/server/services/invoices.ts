@@ -5,6 +5,7 @@ import { ApiError, AuthUser, notFound, pageOf } from '../http';
 import { InvoiceFull, invoiceDto } from '../mappers';
 import { num } from '../serialize';
 import { fmtLong } from '../time';
+import { NETDINE_LOGO_PNG_BASE64 } from '../brandLogo';
 
 type Paging = { page: number; size: number; skip: number; take: number };
 
@@ -63,11 +64,13 @@ export async function getInvoiceByNumber(invoiceNumber: string, caller: AuthUser
 
 // ---------------------------------------------------------------- PDF
 
-const PRIMARY = rgb(234 / 255, 88 / 255, 12 / 255);
-const HEADER_BG = rgb(249 / 255, 250 / 255, 251 / 255);
-const TEXT_DARK = rgb(31 / 255, 41 / 255, 55 / 255);
-const TEXT_MUTED = rgb(107 / 255, 114 / 255, 128 / 255);
-const BORDER = rgb(229 / 255, 231 / 255, 235 / 255);
+// NetDine brand palette (Render-style neutrals + purple accent)
+const PRIMARY = rgb(138 / 255, 5 / 255, 1); // #8a05ff
+const PRIMARY_BG = rgb(244 / 255, 240 / 255, 1); // #f4f0ff
+const HEADER_BG = rgb(250 / 255, 250 / 255, 250 / 255); // #fafafa
+const TEXT_DARK = rgb(13 / 255, 13 / 255, 13 / 255); // #0d0d0d
+const TEXT_MUTED = rgb(107 / 255, 107 / 255, 107 / 255); // #6b6b6b
+const BORDER = rgb(227 / 255, 227 / 255, 227 / 255); // #e3e3e3
 const GREEN = rgb(22 / 255, 101 / 255, 52 / 255);
 
 /** Standard PDF fonts only cover WinAnsi; strip anything else so rendering can't throw. */
@@ -102,6 +105,10 @@ export async function generateInvoicePdf(invoiceId: number): Promise<{ bytes: Ui
   doc.setTitle(`Invoice ${invoice.invoiceNumber}`);
   const regular = await doc.embedFont(StandardFonts.Helvetica);
   const bold = await doc.embedFont(StandardFonts.HelveticaBold);
+  const mono = await doc.embedFont(StandardFonts.Courier);
+  const logo = await doc.embedPng(NETDINE_LOGO_PNG_BASE64);
+  doc.setAuthor('NetDine');
+  doc.setProducer('NetDine');
 
   const W = 595.28;
   const H = 841.89;
@@ -117,25 +124,32 @@ export async function generateInvoicePdf(invoiceId: number): Promise<{ bytes: Ui
     page.drawText(t, { x: xr - font.widthOfTextAtSize(t, size), y: yy, size, font, color });
   };
 
-  // Header
-  text('TIFFIN SYSTEM', MX, y - 18, 22, bold, PRIMARY);
-  text('Fresh & Delicious Daily Meals', MX, y - 34, 9, regular, TEXT_MUTED);
-  if (adminEmail) text(`Administrator: ${adminEmail}`, MX, y - 48, 9, bold);
-  if (adminPhone.trim()) text(`Support Helpline: ${adminPhone}`, MX, y - 61, 9, regular, TEXT_MUTED);
+  // Header: accent bar, logo, contact; invoice meta on the right
+  page.drawRectangle({ x: 0, y: H - 4, width: W, height: 4, color: PRIMARY });
+  const lh = 34;
+  const lw = (logo.width / logo.height) * lh;
+  page.drawImage(logo, { x: MX, y: y - lh + 4, width: lw, height: lh });
+  text('Home-style meals, delivered daily', MX, y - 44, 9, regular, TEXT_MUTED);
+  if (adminEmail) text(adminEmail, MX, y - 57, 9, regular, TEXT_DARK);
+  if (adminPhone.trim()) text(`Support: ${adminPhone}`, MX, y - 69, 9, regular, TEXT_MUTED);
 
-  textRight('TAX INVOICE', right, y - 16, 16, bold);
-  textRight(`Invoice #: ${invoice.invoiceNumber}`, right, y - 33, 10, bold);
-  textRight(`Date: ${fmtLong(invoice.generatedAt)}`, right, y - 47, 10, regular);
-  textRight('Status: PAID', right, y - 61, 10, bold, GREEN);
+  textRight('Tax Invoice', right, y - 14, 18, bold);
+  textRight(`INVOICE # ${invoice.invoiceNumber}`, right, y - 32, 8.5, mono, TEXT_MUTED);
+  textRight(`DATE ${fmtLong(invoice.generatedAt).toUpperCase()}`, right, y - 44, 8.5, mono, TEXT_MUTED);
+  // PAID pill
+  const pill = 'PAID';
+  const pw = bold.widthOfTextAtSize(pill, 8) + 14;
+  page.drawRectangle({ x: right - pw, y: y - 66, width: pw, height: 14, color: rgb(220 / 255, 252 / 255, 231 / 255) });
+  textRight(pill, right - 7, y - 62, 8, bold, GREEN);
 
-  y -= 80;
+  y -= 86;
   page.drawLine({ start: { x: MX, y }, end: { x: right, y }, thickness: 0.7, color: BORDER });
   y -= 22;
 
   // Bill-to / billing details
   const colMid = MX + (right - MX) / 2;
-  text('BILLED TO (CUSTOMER):', MX, y, 12, bold);
-  text('BILLING DETAILS:', colMid, y, 12, bold);
+  text('BILLED TO', MX, y, 8.5, mono, TEXT_MUTED);
+  text('BILLING DETAILS', colMid, y, 8.5, mono, TEXT_MUTED);
   let yl = y - 16;
   text(invoice.user.fullName, MX, yl, 10, bold);
   yl -= 14;
@@ -185,8 +199,9 @@ export async function generateInvoicePdf(invoiceId: number): Promise<{ bytes: Ui
     page.drawRectangle({ x: MX, y: y - 24, width: tableW, height: 24, color: HEADER_BG, borderColor: BORDER, borderWidth: 0.7 });
     cols.forEach((c, i) => {
       const cw = c.w * tableW;
-      if (c.align === 'right') textRight(c.label, xs[i] + cw - PAD, y - 16, 9, bold);
-      else text(c.label, xs[i] + PAD, y - 16, 9, bold);
+      const label = c.label.toUpperCase();
+      if (c.align === 'right') textRight(label, xs[i] + cw - PAD, y - 15, 7.5, mono, TEXT_MUTED);
+      else text(label, xs[i] + PAD, y - 15, 7.5, mono, TEXT_MUTED);
     });
     y -= 24;
   };
@@ -217,18 +232,21 @@ export async function generateInvoicePdf(invoiceId: number): Promise<{ bytes: Ui
     page = doc.addPage([W, H]);
     y = H - 40;
   }
-  y -= 24;
+  y -= 16;
   const sumX = right - 0.45 * tableW;
-  text('Total Billable Amount:', sumX + PAD, y, 10, bold);
-  textRight(`Rs. ${num(invoice.totalAmount).toFixed(2)}`, right - PAD, y, 10, bold);
-  y -= 20;
-  text('Amount Paid:', sumX + PAD, y, 10, bold);
-  textRight(`Rs. ${num(invoice.paymentAmount).toFixed(2)}`, right - PAD, y, 10, bold, GREEN);
+  page.drawRectangle({ x: sumX, y: y - 50, width: right - sumX, height: 50, color: PRIMARY_BG, borderColor: PRIMARY, borderWidth: 0.6 });
+  y -= 18;
+  text('Total billable', sumX + PAD + 4, y, 10, regular);
+  textRight(`Rs. ${num(invoice.totalAmount).toFixed(2)}`, right - PAD - 4, y, 10, bold);
+  y -= 18;
+  text('Amount paid', sumX + PAD + 4, y, 10, regular);
+  textRight(`Rs. ${num(invoice.paymentAmount).toFixed(2)}`, right - PAD - 4, y, 10, bold, GREEN);
+  y -= 14;
 
   // Footer
   y -= 44;
   const footer =
-    'Thank you for using our Tiffin Service. This is a computer-generated tax invoice and requires no physical signature.';
+    'Thank you for choosing NetDine. This is a computer-generated tax invoice and requires no physical signature.';
   const fw = regular.widthOfTextAtSize(footer, 9);
   text(footer, (W - fw) / 2, y, 9, regular, TEXT_MUTED);
 

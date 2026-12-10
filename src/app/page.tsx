@@ -36,21 +36,43 @@ export default function PublicHomePage() {
     })();
   }, []);
 
+  // Render-style scroll reveal: sections rise into place as they enter the viewport.
+  useEffect(() => {
+    const els = Array.from(document.querySelectorAll<HTMLElement>('.rd-reveal'));
+    if (!('IntersectionObserver' in window)) {
+      els.forEach((el) => el.setAttribute('data-in', ''));
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            e.target.setAttribute('data-in', '');
+            io.unobserve(e.target);
+          }
+        }
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' },
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [loading]);
+
   const filteredCombos = combos.filter((c) => activeTab === 'ALL' || c.tiffinType === activeTab);
 
   return (
     <div className="min-h-screen text-stone-800 selection:bg-gold-300 selection:text-white overflow-x-hidden">
       {/* Navbar */}
       <motion.nav
-        initial={{ y: -80, opacity: 0 }}
+        initial={{ y: -8, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.6, ease: 'easeOut' }}
+        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
         className="sticky top-0 z-50 bg-ink-900/65 backdrop-blur-2xl border-b border-gold-200/70 shadow-sm shadow-gold-500/10"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
           <Link href="/" className="flex items-center space-x-3 group">
             <motion.div
-              whileHover={{ rotate: 12, scale: 1.08 }}
+              whileHover={{ scale: 1 }}
               className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-tr from-gold-500 via-gold-400 to-gold-300 flex items-center justify-center text-white shadow-lg shadow-gold-500/40 border border-white/60"
             >
               <Utensils className="w-5 h-5 sm:w-6 sm:h-6 drop-shadow" />
@@ -116,9 +138,9 @@ export default function PublicHomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
             <motion.div
-              initial={{ opacity: 0, x: -40 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, ease: 'easeOut' }}
+              initial={{ opacity: 0, y: 16, filter: 'blur(6px)' }}
+              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
               className="lg:col-span-6 space-y-7 text-center lg:text-left z-20"
             >
               <div className={`inline-flex items-center space-x-2 px-5 py-2 rounded-full ${glass} text-gold-800 text-xs font-extrabold`}>
@@ -126,7 +148,7 @@ export default function PublicHomePage() {
                 <span>100% Pure Desi Ghee & Fresh Cooking</span>
               </div>
 
-              <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl font-extrabold text-gold-900 tracking-tight leading-[1.05]">
+              <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl font-medium text-stone-900 tracking-tight leading-[1.02]">
                 Taste The <br />
                 <span className="bg-clip-text text-transparent bg-gradient-to-r from-gold-600 via-gold-500 to-gold-500">
                   Magic Of Home
@@ -158,9 +180,9 @@ export default function PublicHomePage() {
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, scale: 0.92 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.9, delay: 0.2 }}
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.9, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
               className="lg:col-span-6 relative z-20"
             >
               <div className="relative w-full h-[360px] sm:h-[480px] lg:h-[540px]">
@@ -202,7 +224,7 @@ export default function PublicHomePage() {
       </section>
 
       {/* Menu */}
-      <section id="combos" className="relative z-20 py-20">
+      <section id="combos" className="rd-reveal relative z-20 py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="text-center max-w-3xl mx-auto space-y-3">
             <h2 className="font-display text-4xl sm:text-5xl font-extrabold text-gold-900 tracking-tight">
@@ -240,11 +262,11 @@ export default function PublicHomePage() {
                   <motion.div
                     key={combo.id}
                     layout
-                    initial={{ opacity: 0, scale: 0.95 }}
-                    animate={{ opacity: 1, scale: 1 }}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, scale: 0.95 }}
-                    whileHover={{ y: -8 }}
-                    transition={{ duration: 0.3 }}
+                    whileHover={{ y: -2 }}
+                    transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                     className="group w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.5rem)] max-w-sm rounded-[2rem] bg-gradient-to-b from-gold-300 via-gold-200 to-ink-900 p-[2px] shadow-xl shadow-gold-500/15 hover:shadow-2xl hover:shadow-gold-500/30 transition-all"
                   >
                     <div className="bg-ink-900/90 backdrop-blur rounded-[calc(2rem-2px)] p-6 sm:p-7 h-full flex flex-col justify-between relative overflow-hidden">
@@ -292,7 +314,7 @@ export default function PublicHomePage() {
       </section>
 
       {/* Gallery */}
-      <section id="experience" className="py-10 relative z-10">
+      <section id="experience" className="rd-reveal py-10 relative z-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {[
@@ -314,7 +336,7 @@ export default function PublicHomePage() {
       </section>
 
       {/* Why us */}
-      <section id="how-it-works" className="relative z-10 py-20">
+      <section id="how-it-works" className="rd-reveal relative z-10 py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <h2 className="text-center font-display text-4xl sm:text-5xl font-extrabold text-gold-900 tracking-tight">
             Why Choose <span className="text-gold-600">Us?</span>
@@ -325,7 +347,7 @@ export default function PublicHomePage() {
               { icon: Clock, title: 'Punctual Delivery', desc: 'Never skip a meal or wait. Hot food is dispatched on precise schedules straight to your address.' },
               { icon: Receipt, title: 'Digital Ledger & Invoices', desc: 'Track your consumption online and download PDF invoices for your reimbursements.' },
             ].map((f, i) => (
-              <motion.div key={i} whileHover={{ y: -8 }} className={`${glass} p-8 rounded-[2rem] text-center space-y-4 hover:border-gold-400 transition-colors`}>
+              <motion.div key={i} whileHover={{ y: -2 }} className={`${glass} p-8 rounded-[2rem] text-center space-y-4 hover:border-gold-400 transition-colors`}>
                 <div className="w-16 h-16 mx-auto bg-gradient-to-br from-gold-200 to-gold-100 text-gold-700 rounded-2xl flex items-center justify-center shadow-inner">
                   <f.icon className="w-8 h-8" />
                 </div>
@@ -338,7 +360,7 @@ export default function PublicHomePage() {
       </section>
 
       {/* CTA */}
-      <section className="relative z-10 py-20 overflow-hidden bg-gradient-to-r from-gold-400 via-gold-300 to-gold-300">
+      <section className="rd-reveal relative z-10 py-20 overflow-hidden bg-gradient-to-r from-gold-400 via-gold-300 to-gold-300">
         <div className="absolute -top-24 -left-16 w-72 h-72 rounded-full bg-ink-900/40 blur-3xl" />
         <div className="absolute -bottom-24 -right-10 w-80 h-80 rounded-full bg-gold-500/30 blur-3xl" />
         <div className="max-w-5xl mx-auto px-4 text-center space-y-7 relative z-10">

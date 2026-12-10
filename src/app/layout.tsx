@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Inter, Inter_Tight } from 'next/font/google';
+import { Inter, Inter_Tight, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { AuthProvider } from '@/context/AuthContext';
 import { ToastProvider } from '@/context/ToastContext';
@@ -9,7 +9,8 @@ import AppBackdrop from '@/components/AppBackdrop';
 import PushNotificationManager from '@/components/PushNotificationManager';
 
 const body = Inter({ subsets: ['latin'], variable: '--font-body', display: 'swap' });
-const display = Inter_Tight({ subsets: ['latin'], weight: ['500', '600', '700', '800'], variable: '--font-display', display: 'swap' });
+const display = Inter_Tight({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-display', display: 'swap' });
+const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap' });
 
 export const metadata: Metadata = {
   title: 'Tiffin System | Ghar Jaisa Khana',
@@ -22,7 +23,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" data-theme="light" suppressHydrationWarning className={`${body.variable} ${display.variable}`}>
+    <html lang="en" data-theme="light" suppressHydrationWarning className={`${body.variable} ${display.variable} ${mono.variable}`}>
       <head>
         <script
           dangerouslySetInnerHTML={{
