@@ -283,14 +283,15 @@ export default function UpiPaymentCard({
           </div>
 
           {/* High-Resolution QR Code */}
-          <div className="bg-white p-3.5 rounded-2xl border-2 border-gold-300 shadow-md flex flex-col items-center">
+          {/* QR card is always white (scanners need it), so its colours are fixed, not themed */}
+          <div className="bg-white p-3.5 rounded-sm border border-[#e3e3e3] flex flex-col items-center">
             <QRCodeSVG
               value={upiPayUri}
               size={175}
               level="H"
               includeMargin={false}
             />
-            <span className="text-[10px] font-black text-gold-800 mt-2 uppercase tracking-wider">
+            <span className="text-[10px] mt-2 uppercase text-[#4d4d4d]">
               Scan with any UPI Scanner
             </span>
           </div>

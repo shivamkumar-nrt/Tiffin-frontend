@@ -75,11 +75,29 @@ h1[class], h2[class], h3[class], .font-display[class] {
   color: inherit;
 }
 
-/* Decorative accent gradients become flat Render purple panels */
-/* (only panels with white text; soft glows and light banners keep their gradient) */
+/* Hero / banner panels (accent gradients with white text) become Render-style dark panels:
+   near-black surface, hairline border, a soft purple glow in the corner and a faint grid. */
 :not(button):not(a)[class*='from-gold-'][class*='bg-gradient'][class~='text-white']:not(.bg-clip-text) {
-  background-image: none;
-  background-color: rgb(var(--c-gold-500));
+  background-color: #0d0d0d;
+  background-image:
+    radial-gradient(520px 220px at 100% 0%, rgb(138 5 255 / 0.38), transparent 70%),
+    radial-gradient(380px 180px at 0% 120%, rgb(138 5 255 / 0.16), transparent 70%),
+    linear-gradient(to right, rgb(255 255 255 / 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+  background-size: auto, auto, 48px 48px, 48px 48px;
+  border-color: #272727 !important;
+  box-shadow: none;
+}
+[data-theme='dark'] :not(button):not(a)[class*='from-gold-'][class*='bg-gradient'][class~='text-white']:not(.bg-clip-text) {
+  background-color: #141414;
+}
+/* Chips/buttons inside those panels */
+:not(button):not(a)[class*='from-gold-'][class*='bg-gradient'][class~='text-white']:not(.bg-clip-text) :is(button, a, span)[class~='bg-ink-950'] {
+  background-color: rgb(138 5 255);
+  color: #fff;
+}
+:not(button):not(a)[class*='from-gold-'][class*='bg-gradient'][class~='text-white']:not(.bg-clip-text) [class*='bg-white/'] {
+  border-color: rgb(255 255 255 / 0.15);
 }
 
 /* Gradient text (logo / hero words) becomes solid accent text */

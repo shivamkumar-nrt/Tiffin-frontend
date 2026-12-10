@@ -20,10 +20,10 @@ const inputCls =
 const labelCls = 'block text-[11px] uppercase text-stone-500 mb-1.5';
 const iconCls = 'w-4 h-4 text-stone-400 absolute left-3 top-3 pointer-events-none';
 
-export const LoginView: React.FC = () => {
+export const LoginView: React.FC<{ initialMode?: 'LOGIN' | 'SIGNUP' }> = ({ initialMode = 'LOGIN' }) => {
   const { login } = useAuth();
   const { showSuccess, showError, showWarning } = useToast();
-  const [mode, setMode] = useState<'LOGIN' | 'SIGNUP'>('LOGIN');
+  const [mode, setMode] = useState<'LOGIN' | 'SIGNUP'>(initialMode);
 
   // Sign In State (Clean blank inputs)
   const [email, setEmail] = useState('');

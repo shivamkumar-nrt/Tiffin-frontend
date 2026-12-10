@@ -165,7 +165,7 @@ export default function UserDashboardPage() {
       {/* Welcome Banner */}
       <div className="bg-gradient-to-r from-gold-300 via-gold-400 to-gold-500 border border-white/70 rounded-2xl p-6 text-white shadow-lg shadow-gold-500/20 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-black tracking-tight">Welcome to Tiffin Portal</h1>
+          <h1 className="text-2xl font-black tracking-tight">Welcome to NetDine</h1>
           <p className="text-white/70 text-xs mt-1">
             Order your daily fresh home-style meals, track meal history, and view invoices.
           </p>
