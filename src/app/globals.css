@@ -4,40 +4,38 @@
 
 :root {
   color-scheme: light;
-  --foreground-rgb: 41, 37, 36;
+  --foreground-rgb: 24, 24, 27;
 }
 
 [data-theme='dark'] {
   color-scheme: dark;
-  --foreground-rgb: 251, 246, 234;
+  --foreground-rgb: 244, 244, 245;
 }
 
 body {
   color: rgb(var(--foreground-rgb));
-  /* Fallback shown until (or if) the three.js golden backdrop is available */
-  background: linear-gradient(135deg, #fffaf0 0%, #fff1c9 55%, #ffe29a 100%) fixed;
+  /* Render-style flat backdrop; the faint grid + glow come from <AppBackdrop /> */
+  background: #fafafa;
   font-family: var(--font-body), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
 }
 
 [data-theme='dark'] body {
-  background: radial-gradient(1200px 600px at 85% -10%, rgba(233, 174, 18, 0.16), transparent 60%),
-    radial-gradient(900px 500px at -10% 110%, rgba(184, 128, 26, 0.14), transparent 60%), #0a0805;
-  background-attachment: fixed;
+  background: #08080b;
 }
 
 h1, h2, h3, .font-display {
   font-family: var(--font-display), var(--font-body), sans-serif;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.025em;
 }
 
 ::selection {
-  background: #ffe38a;
-  color: #66420e;
+  background: #dcc3ff;
+  color: #230045;
 }
 
 [data-theme='dark'] ::selection {
-  background: #e9ae12;
-  color: #0a0805;
+  background: #8a05ff;
+  color: #ffffff;
 }
 
 /* Custom Animated Bar Loader Requested by User */
@@ -46,7 +44,7 @@ h1, h2, h3, .font-display {
   width: 120px;
   height: 22px;
   border-radius: 20px;
-  color: rgb(var(--c-gold-600)); /* Gold */
+  color: rgb(var(--c-gold-500)); /* Accent */
   border: 2px solid;
   position: relative;
   display: inline-block;
@@ -74,10 +72,10 @@ h1, h2, h3, .font-display {
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: rgb(var(--c-gold-50));
+  background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgb(var(--c-gold-300) / 0.7);
+  background: rgb(var(--c-stone-300) / 0.8);
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {

@@ -35,14 +35,14 @@ export const ThaliShowcase: React.FC<{ compact?: boolean }> = ({ compact = false
         transition={{ duration: 90, repeat: Infinity, ease: 'linear' }}
         className={`absolute ${compact ? 'w-56 h-56 shrink-0' : 'w-[18rem] h-[18rem] sm:w-[21.5rem] sm:h-[21.5rem] lg:w-[24rem] lg:h-[24rem]'} rounded-full border border-gold-300/30`}
       >
-        <span className="absolute -top-1.5 left-1/2 w-3 h-3 -translate-x-1/2 rounded-full bg-gold-400 shadow-[0_0_14px_3px_rgba(248,198,48,0.7)]" />
+        <span className="absolute -top-1.5 left-1/2 w-3 h-3 -translate-x-1/2 rounded-full bg-gold-400 shadow-[0_0_14px_3px_rgba(163,93,255,0.7)]" />
       </motion.div>
 
       {/* main plate photo */}
       <motion.div
         animate={{ y: [0, -12, 0], rotate: [0, 1.5, 0] }}
         transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
-        className={`relative ${main} rounded-full p-[6px] bg-gradient-to-tr from-gold-500 via-gold-300 to-gold-600 shadow-[0_25px_80px_-15px_rgba(233,174,18,0.55)]`}
+        className={`relative ${main} rounded-full p-[6px] bg-gradient-to-tr from-gold-500 via-gold-300 to-gold-600 shadow-[0_25px_80px_-15px_rgba(138,5,255,0.55)]`}
       >
         <div className="relative w-full h-full rounded-full overflow-hidden ring-4 ring-ink-950/80">
           <img

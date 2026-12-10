@@ -267,7 +267,7 @@ export default function AdminRecordsPage() {
               });
               setIsManualModalOpen(true);
             }}
-            className="px-4 py-2 bg-gold-500 hover:bg-gold-400 text-ink-950 rounded-xl text-xs font-semibold shadow-sm transition flex items-center space-x-1"
+            className="px-4 py-2 bg-gold-500 hover:bg-gold-400 text-white rounded-xl text-xs font-semibold shadow-sm transition flex items-center space-x-1"
           >
             <CalendarCheck className="w-3.5 h-3.5" />
             <span>Add Log</span>
@@ -562,7 +562,7 @@ export default function AdminRecordsPage() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="px-4 py-2 bg-gold-500 text-ink-950 rounded-xl text-sm font-bold hover:bg-gold-700 transition disabled:opacity-50"
+                  className="px-4 py-2 bg-gold-500 text-white rounded-xl text-sm font-bold hover:bg-gold-700 transition disabled:opacity-50"
                 >
                   {isSubmitting ? 'Saving...' : 'Save Record'}
                 </button>

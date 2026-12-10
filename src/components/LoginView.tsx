@@ -305,7 +305,7 @@ export const LoginView: React.FC = () => {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full mt-2 py-3.5 px-4 bg-gradient-to-r from-gold-400 to-gold-500 hover:from-gold-300 hover:to-gold-400 text-ink-950 font-bold rounded-xl text-xs shadow-md shadow-gold-500/20 flex items-center justify-center space-x-2 transition disabled:opacity-50"
+                  className="w-full mt-2 py-3.5 px-4 bg-gradient-to-r from-gold-400 to-gold-500 hover:from-gold-300 hover:to-gold-400 text-white font-bold rounded-xl text-xs shadow-md shadow-gold-500/20 flex items-center justify-center space-x-2 transition disabled:opacity-50"
                 >
                   <span>{loading ? 'Signing In...' : 'Sign In'}</span>
                   <ArrowRight className="w-4 h-4" />
@@ -393,7 +393,7 @@ export const LoginView: React.FC = () => {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full mt-2 py-3.5 px-4 bg-gradient-to-r from-gold-400 to-gold-500 hover:from-gold-300 hover:to-gold-400 text-ink-950 font-bold rounded-xl text-xs shadow-md shadow-gold-500/20 flex items-center justify-center space-x-2 transition disabled:opacity-50"
+                  className="w-full mt-2 py-3.5 px-4 bg-gradient-to-r from-gold-400 to-gold-500 hover:from-gold-300 hover:to-gold-400 text-white font-bold rounded-xl text-xs shadow-md shadow-gold-500/20 flex items-center justify-center space-x-2 transition disabled:opacity-50"
                 >
                   <span>{loading ? 'Creating Account...' : 'Sign Up & Start Ordering'}</span>
                   <ArrowRight className="w-4 h-4" />

@@ -34,7 +34,7 @@ export const InvoiceModal: React.FC<InvoiceModalProps> = ({ invoice, onClose }) 
           <div className="flex items-center space-x-1.5 sm:space-x-2">
             <button
               onClick={handleDownloadPdf}
-              className="flex items-center space-x-1 sm:space-x-1.5 px-2.5 sm:px-3 py-1.5 bg-gold-500 hover:bg-gold-400 text-ink-950 rounded-lg text-xs font-semibold shadow-sm transition"
+              className="flex items-center space-x-1 sm:space-x-1.5 px-2.5 sm:px-3 py-1.5 bg-gold-500 hover:bg-gold-400 text-white rounded-lg text-xs font-semibold shadow-sm transition"
             >
               <Download className="w-3.5 h-3.5" />
               <span>PDF</span>

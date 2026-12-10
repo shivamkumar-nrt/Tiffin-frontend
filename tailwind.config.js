@@ -1,5 +1,5 @@
 /** @type {import('tailwindcss').Config} */
-// Light + dark premium gold theme driven by CSS variables.
+// Light + dark Render-style theme (neutral surfaces, violet accent) driven by CSS variables.
 // Every colour used by the UI (stone, gold, amber, green, red, ...) resolves to
 // `rgb(var(--c-<name>-<shade>) / alpha)`; the variable sets live under :root (light) and
 // [data-theme="dark"] (dark), so the whole app switches themes without touching class names.
@@ -21,13 +21,15 @@ const full = (c) => {
 };
 
 const LIGHT = {
-  // Surfaces: ink-850/900 = card & glass (white), ink-800/700 = hover tints, ink-950 = text on gold / dark chips
-  ink: { 700: '#ffefc2', 800: '#fff7dc', 850: '#ffffff', 900: '#ffffff', 950: '#2b1d06' },
+  // Render-style light: white surfaces, neutral greys, violet accent.
+  // ink-850/900 = card & glass (white), ink-800/700 = hover tints, ink-950 = near-black chips
+  ink: { 700: '#efeaf8', 800: '#f6f4fa', 850: '#ffffff', 900: '#ffffff', 950: '#0b0a10' },
+  // "gold" is the app's accent token name; it now holds the violet accent scale.
   gold: {
-    50: '#fffcf0', 100: '#fff6d1', 200: '#ffeb99', 300: '#fedc5e', 400: '#f8c630',
-    500: '#e9ae12', 600: '#c98a06', 700: '#a26a07', 800: '#80520b', 900: '#66420e', 950: '#3d2a06',
+    50: '#f7f1ff', 100: '#efe2ff', 200: '#dcc3ff', 300: '#c096ff', 400: '#a35dff',
+    500: '#8a05ff', 600: '#7400dc', 700: '#5f00b5', 800: '#4b008f', 900: '#3a006e', 950: '#230045',
   },
-  stone: pick(base.stone),
+  stone: pick(base.zinc),
   amber: pick(base.amber),
   green: pick(base.green),
   red: pick(base.red),
@@ -40,14 +42,14 @@ const LIGHT = {
 
 // Dark theme: the same scales inverted (50 = deepest surface, 900 = lightest text).
 const DARK = {
-  ink: { 700: '#2a2112', 800: '#1f180d', 850: '#17120a', 900: '#110d07', 950: '#0a0805' },
+  ink: { 700: '#24222c', 800: '#1a1920', 850: '#131217', 900: '#0e0d12', 950: '#060609' },
   gold: {
-    50: '#241c07', 100: '#33270a', 200: '#4d3a0e', 300: '#f1c94a', 400: '#f8c630',
-    500: '#e9ae12', 600: '#f0c24a', 700: '#f7d36b', 800: '#fbe19a', 900: '#fff1c9', 950: '#fffaf0',
+    50: '#160e26', 100: '#1f1338', 200: '#32205c', 300: '#b88aff', 400: '#a066ff',
+    500: '#8a05ff', 600: '#ad7aff', 700: '#c4a0ff', 800: '#dbc6ff', 900: '#efe6ff', 950: '#faf7ff',
   },
   stone: full({
-    50: '#1c160c', 100: '#251d10', 200: '#3a2e18', 300: '#54452a', 400: '#8b7a58',
-    500: '#ab9b7e', 600: '#c6b99f', 700: '#ddd1ba', 800: '#efe6d4', 900: '#fbf6ea', 950: '#fffdf8',
+    50: '#111114', 100: '#18181c', 200: '#26262c', 300: '#3a3a42', 400: '#71717a',
+    500: '#a1a1aa', 600: '#babac3', 700: '#d4d4d8', 800: '#e4e4e7', 900: '#f4f4f5', 950: '#fafafa',
   }),
   amber: full({
     50: '#2a1d05', 100: '#3a2808', 200: '#5c4210', 300: '#b8801a', 400: '#fbbf24',
@@ -114,7 +116,7 @@ module.exports = {
     extend: {
       colors,
       boxShadow: {
-        gold: '0 10px 40px -10px rgba(233, 174, 18, 0.35)',
+        gold: '0 10px 40px -12px rgba(138, 5, 255, 0.35)',
       },
     },
   },

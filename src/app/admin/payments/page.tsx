@@ -249,7 +249,7 @@ export default function AdminPaymentsPage() {
           <div>
             <div className="flex items-center space-x-2">
               <span className={`px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider ${
-                isReminderWindow ? 'bg-amber-400 text-ink-950' : 'bg-gold-500/30 text-gold-800'
+                isReminderWindow ? 'bg-amber-400 text-white' : 'bg-gold-500/30 text-gold-800'
               }`}>
                 {isReminderWindow ? '⚡ 25th-30th Reminder Active' : 'Monthly Reminder Schedule'}
               </span>
@@ -304,7 +304,7 @@ export default function AdminPaymentsPage() {
               setAmount('');
               setShowModal(true);
             }}
-            className="px-4 py-2 bg-gold-500 hover:bg-gold-400 text-ink-950 rounded-xl text-xs font-bold shadow-sm flex items-center space-x-1.5 transition"
+            className="px-4 py-2 bg-gold-500 hover:bg-gold-400 text-white rounded-xl text-xs font-bold shadow-sm flex items-center space-x-1.5 transition"
           >
             <Plus className="w-4 h-4" />
             <span>Record Manual Payment</span>
@@ -359,7 +359,7 @@ export default function AdminPaymentsPage() {
                 <button
                   type="button"
                   onClick={() => handleSelectUserForPayment(emp)}
-                  className="w-full py-1.5 bg-gold-500 hover:bg-gold-400 text-ink-950 rounded-lg text-xs font-bold transition shadow-sm"
+                  className="w-full py-1.5 bg-gold-500 hover:bg-gold-400 text-white rounded-lg text-xs font-bold transition shadow-sm"
                 >
                   Settle / Pay
                 </button>
@@ -509,7 +509,7 @@ export default function AdminPaymentsPage() {
                             <div className="flex items-center space-x-1.5">
                               <button
                                 onClick={() => handleVerifyPayment(p.id)}
-                                className="px-2.5 py-1 bg-gold-500 hover:bg-gold-400 text-ink-950 rounded-lg text-xs font-bold transition shadow-sm flex items-center space-x-1"
+                                className="px-2.5 py-1 bg-gold-500 hover:bg-gold-400 text-white rounded-lg text-xs font-bold transition shadow-sm flex items-center space-x-1"
                                 title="Approve and settle customer dues"
                               >
                                 <Check className="w-3.5 h-3.5" />
@@ -792,7 +792,7 @@ export default function AdminPaymentsPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-4 py-2 bg-gold-500 hover:bg-gold-400 text-ink-950 rounded-xl text-xs font-bold shadow-sm transition disabled:opacity-50"
+                  className="px-4 py-2 bg-gold-500 hover:bg-gold-400 text-white rounded-xl text-xs font-bold shadow-sm transition disabled:opacity-50"
                 >
                   {submitting ? 'Processing...' : 'Confirm & Save Payment'}
                 </button>

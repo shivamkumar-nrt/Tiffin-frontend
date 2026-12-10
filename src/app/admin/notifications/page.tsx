@@ -368,7 +368,7 @@ export default function AdminNotificationsPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full py-3 bg-gradient-to-r from-gold-400 to-gold-500 hover:from-gold-300 hover:to-gold-400 text-ink-950 font-bold rounded-xl shadow-lg shadow-gold-500/20 flex items-center justify-center space-x-2 transition disabled:opacity-50 text-sm cursor-pointer"
+              className="w-full py-3 bg-gradient-to-r from-gold-400 to-gold-500 hover:from-gold-300 hover:to-gold-400 text-white font-bold rounded-xl shadow-lg shadow-gold-500/20 flex items-center justify-center space-x-2 transition disabled:opacity-50 text-sm cursor-pointer"
             >
               <Send className="w-4 h-4" />
               <span>{submitting ? 'Dispatching Broadcast...' : 'Dispatch Broadcast to All Selected Channels'}</span>

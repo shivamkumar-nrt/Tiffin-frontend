@@ -397,7 +397,7 @@ export default function AdminRequestsPage() {
                                 <button
                                   onClick={() => handleApprove(req)}
                                   disabled={actionLoading === req.id}
-                                  className="px-2.5 py-1 bg-gold-500 hover:bg-gold-400 text-ink-950 rounded-lg text-[11px] font-bold transition flex items-center space-x-1 disabled:opacity-50 shadow-sm"
+                                  className="px-2.5 py-1 bg-gold-500 hover:bg-gold-400 text-white rounded-lg text-[11px] font-bold transition flex items-center space-x-1 disabled:opacity-50 shadow-sm"
                                 >
                                   <Check className="w-3 h-3" />
                                   <span>Approve</span>
@@ -594,7 +594,7 @@ export default function AdminRequestsPage() {
                 <button
                   type="submit"
                   disabled={isSavingEdit}
-                  className="flex-1 py-2.5 bg-gold-500 hover:bg-gold-400 text-ink-950 rounded-xl text-sm font-bold shadow-sm shadow-gold-500/20 transition disabled:opacity-50"
+                  className="flex-1 py-2.5 bg-gold-500 hover:bg-gold-400 text-white rounded-xl text-sm font-bold shadow-sm shadow-gold-500/20 transition disabled:opacity-50"
                 >
                   {isSavingEdit ? 'Saving...' : 'Save Changes'}
                 </button>

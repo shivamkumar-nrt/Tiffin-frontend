@@ -1,15 +1,15 @@
 import type { Metadata } from 'next';
-import { Nunito, Poppins } from 'next/font/google';
+import { Inter, Inter_Tight } from 'next/font/google';
 import './globals.css';
 import { AuthProvider } from '@/context/AuthContext';
 import { ToastProvider } from '@/context/ToastContext';
 import { SidebarProvider } from '@/context/SidebarContext';
 import GlobalApiLoader from '@/components/GlobalApiLoader';
-import { GoldenBackdrop } from '@/components/three';
+import AppBackdrop from '@/components/AppBackdrop';
 import PushNotificationManager from '@/components/PushNotificationManager';
 
-const body = Nunito({ subsets: ['latin'], variable: '--font-body', display: 'swap' });
-const display = Poppins({ subsets: ['latin'], weight: ['500', '600', '700', '800'], variable: '--font-display', display: 'swap' });
+const body = Inter({ subsets: ['latin'], variable: '--font-body', display: 'swap' });
+const display = Inter_Tight({ subsets: ['latin'], weight: ['500', '600', '700', '800'], variable: '--font-display', display: 'swap' });
 
 export const metadata: Metadata = {
   title: 'Tiffin System | Ghar Jaisa Khana',
@@ -35,7 +35,7 @@ export default function RootLayout({
         <ToastProvider>
           <AuthProvider>
             <SidebarProvider>
-              <GoldenBackdrop />
+              <AppBackdrop />
               <PushNotificationManager />
               <GlobalApiLoader />
               {children}

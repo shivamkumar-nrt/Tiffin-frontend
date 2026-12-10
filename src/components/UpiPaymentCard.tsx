@@ -201,7 +201,7 @@ export default function UpiPaymentCard({
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-stone-100">
         <div className="flex items-center space-x-3">
-          <div className="p-2.5 bg-gold-500 text-ink-950 rounded-2xl shadow-md shadow-gold-600/20">
+          <div className="p-2.5 bg-gold-500 text-white rounded-2xl shadow-md shadow-gold-600/20">
             <QrCode className="w-6 h-6" />
           </div>
           <div>
@@ -305,7 +305,7 @@ export default function UpiPaymentCard({
               <button
                 type="button"
                 onClick={handleCopyUpi}
-                className="p-1.5 bg-gold-500 hover:bg-gold-400 text-ink-950 rounded-xl text-xs font-bold transition shadow-sm flex items-center space-x-1 shrink-0"
+                className="p-1.5 bg-gold-500 hover:bg-gold-400 text-white rounded-xl text-xs font-bold transition shadow-sm flex items-center space-x-1 shrink-0"
                 title="Copy UPI ID"
               >
                 <Copy className="w-3.5 h-3.5" />
@@ -318,7 +318,7 @@ export default function UpiPaymentCard({
           <div className="w-full pt-1 block sm:hidden">
             <a
               href={upiPayUri}
-              className="w-full py-2 bg-gold-500 text-ink-950 font-bold text-xs rounded-xl flex items-center justify-center space-x-1.5 shadow-sm"
+              className="w-full py-2 bg-gold-500 text-white font-bold text-xs rounded-xl flex items-center justify-center space-x-1.5 shadow-sm"
             >
               <Smartphone className="w-3.5 h-3.5" />
               <span>Tap to Open in UPI App</span>
@@ -400,7 +400,7 @@ export default function UpiPaymentCard({
                       onClick={() => handleSelectSenderApp(app)}
                       className={`px-2.5 py-1 rounded-xl border text-[11px] font-bold transition flex items-center space-x-1 ${
                         isSelected
-                          ? 'border-gold-600 bg-gold-500 text-ink-950 shadow-sm'
+                          ? 'border-gold-600 bg-gold-500 text-white shadow-sm'
                           : 'border-stone-200 bg-ink-850 hover:bg-stone-50 text-stone-700'
                       }`}
                     >
@@ -469,7 +469,7 @@ export default function UpiPaymentCard({
               <button
                 type="submit"
                 disabled={submitting}
-                className="flex-1 py-3 bg-gradient-to-r from-gold-400 to-gold-500 hover:from-gold-300 hover:to-gold-400 text-ink-950 rounded-xl text-xs font-bold shadow-md shadow-gold-500/20 transition disabled:opacity-50 flex items-center justify-center space-x-2"
+                className="flex-1 py-3 bg-gradient-to-r from-gold-400 to-gold-500 hover:from-gold-300 hover:to-gold-400 text-white rounded-xl text-xs font-bold shadow-md shadow-gold-500/20 transition disabled:opacity-50 flex items-center justify-center space-x-2"
               >
                 <span>{submitting ? 'Submitting Payment...' : 'Submit Payment & UTR Proof'}</span>
               </button>

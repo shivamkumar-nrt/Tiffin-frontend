@@ -250,7 +250,7 @@ export const NotificationBell: React.FC = () => {
               ) : (
                 <button
                   onClick={handleTogglePush}
-                  className="px-2.5 py-1 bg-gold-500 hover:bg-gold-400 text-ink-950 rounded-lg text-[11px] font-bold transition shadow-xs cursor-pointer"
+                  className="px-2.5 py-1 bg-gold-500 hover:bg-gold-400 text-white rounded-lg text-[11px] font-bold transition shadow-xs cursor-pointer"
                 >
                   Enable
                 </button>
@@ -263,7 +263,7 @@ export const NotificationBell: React.FC = () => {
             {!isAdmin ? (
               <button
                 onClick={() => openWhatsApp('919876543210', whatsappTemplates.userHelp())}
-                className="w-full py-2 bg-gold-500 hover:bg-gold-400 text-ink-950 rounded-xl text-xs font-bold transition flex items-center justify-center space-x-2 shadow-sm cursor-pointer"
+                className="w-full py-2 bg-gold-500 hover:bg-gold-400 text-white rounded-xl text-xs font-bold transition flex items-center justify-center space-x-2 shadow-sm cursor-pointer"
               >
                 <MessageCircle className="w-4 h-4" />
                 <span>Contact Kitchen on WhatsApp</span>

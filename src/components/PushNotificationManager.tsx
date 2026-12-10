@@ -74,7 +74,7 @@ export const PushNotificationManager: React.FC = () => {
         <div className="flex items-center space-x-2 shrink-0">
           <button
             onClick={handleEnable}
-            className="px-3.5 py-1.5 bg-gradient-to-r from-gold-500 to-gold-400 hover:brightness-105 active:scale-95 text-ink-950 font-bold rounded-lg shadow-sm transition flex items-center space-x-1.5 cursor-pointer"
+            className="px-3.5 py-1.5 bg-gradient-to-r from-gold-500 to-gold-400 hover:brightness-105 active:scale-95 text-white font-bold rounded-lg shadow-sm transition flex items-center space-x-1.5 cursor-pointer"
           >
             <Bell className="w-3.5 h-3.5" />
             <span>Enable Alerts (Free)</span>

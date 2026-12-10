@@ -129,7 +129,7 @@ export const ExportMenu: React.FC = () => {
                         type="button"
                         disabled={busy !== null}
                         onClick={() => download(it.type, f)}
-                        className="flex items-center space-x-1 px-2.5 py-1.5 rounded-lg text-[11px] font-bold border border-gold-500/30 text-gold-700 hover:bg-gold-500 hover:text-ink-950 transition disabled:opacity-50"
+                        className="flex items-center space-x-1 px-2.5 py-1.5 rounded-lg text-[11px] font-bold border border-gold-500/30 text-gold-700 hover:bg-gold-500 hover:text-white transition disabled:opacity-50"
                       >
                         {loading ? (
                           <Loader2 className="w-3.5 h-3.5 animate-spin" />

@@ -158,7 +158,7 @@ export default function UserRequestPage() {
 
                     <div className="mt-4 pt-3 border-t border-stone-100">
                       <div className={`text-center py-1.5 rounded-xl text-xs font-bold transition ${
-                        isSelected ? 'bg-gold-500 text-ink-950' : 'bg-stone-100 text-stone-600'
+                        isSelected ? 'bg-gold-500 text-white' : 'bg-stone-100 text-stone-600'
                       }`}>
                         {isSelected ? '✓ Selected' : 'Select Package'}
                       </div>
@@ -191,7 +191,7 @@ export default function UserRequestPage() {
         <button
           type="submit"
           disabled={submitting || !selectedCombo}
-          className="w-full py-4 bg-gradient-to-r from-gold-400 to-gold-500 hover:from-gold-300 hover:to-gold-400 text-ink-950 font-bold rounded-2xl text-sm shadow-md shadow-gold-500/20 transition disabled:opacity-50 flex items-center justify-center space-x-2"
+          className="w-full py-4 bg-gradient-to-r from-gold-400 to-gold-500 hover:from-gold-300 hover:to-gold-400 text-white font-bold rounded-2xl text-sm shadow-md shadow-gold-500/20 transition disabled:opacity-50 flex items-center justify-center space-x-2"
         >
           <span>{submitting ? 'Placing Order...' : `Confirm Order - ${selectedCombo?.name || ''} (Rs. ${Number(selectedCombo?.price || 0).toFixed(2)})`}</span>
           <ArrowRight className="w-4 h-4" />

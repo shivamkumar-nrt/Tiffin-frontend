@@ -268,7 +268,7 @@ export default function AdminInvoicesPage() {
                         </button>
                         <button
                           onClick={() => handleDownloadPdf(inv.id)}
-                          className="px-2.5 py-1 bg-gold-500 hover:bg-gold-400 text-ink-950 rounded-lg text-xs font-bold transition flex items-center space-x-1 shadow-sm"
+                          className="px-2.5 py-1 bg-gold-500 hover:bg-gold-400 text-white rounded-lg text-xs font-bold transition flex items-center space-x-1 shadow-sm"
                         >
                           <Download className="w-3.5 h-3.5" />
                           <span>PDF</span>

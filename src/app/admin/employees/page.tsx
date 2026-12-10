@@ -160,7 +160,7 @@ export default function AdminUsersPage() {
 
         <button
           onClick={() => setShowModal(true)}
-          className="px-4 py-2 bg-gold-500 hover:bg-gold-400 text-ink-950 rounded-xl text-xs font-bold shadow-sm flex items-center space-x-1.5 transition self-start sm:self-auto"
+          className="px-4 py-2 bg-gold-500 hover:bg-gold-400 text-white rounded-xl text-xs font-bold shadow-sm flex items-center space-x-1.5 transition self-start sm:self-auto"
         >
           <Plus className="w-4 h-4" />
           <span>Add New User</span>
@@ -394,7 +394,7 @@ export default function AdminUsersPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-4 py-2 bg-gold-500 hover:bg-gold-400 text-ink-950 rounded-xl text-xs font-bold shadow-sm transition disabled:opacity-50"
+                  className="px-4 py-2 bg-gold-500 hover:bg-gold-400 text-white rounded-xl text-xs font-bold shadow-sm transition disabled:opacity-50"
                 >
                   {submitting ? 'Creating...' : 'Create User'}
                 </button>
@@ -450,7 +450,7 @@ export default function AdminUsersPage() {
                 <button
                   type="submit"
                   disabled={resetting}
-                  className="px-4 py-2 bg-gold-500 hover:bg-gold-400 text-ink-950 rounded-xl text-xs font-bold shadow-sm transition disabled:opacity-50"
+                  className="px-4 py-2 bg-gold-500 hover:bg-gold-400 text-white rounded-xl text-xs font-bold shadow-sm transition disabled:opacity-50"
                 >
                   {resetting ? 'Updating...' : 'Set Password'}
                 </button>

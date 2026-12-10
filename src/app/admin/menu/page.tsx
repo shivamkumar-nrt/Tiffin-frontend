@@ -234,7 +234,7 @@ export default function AdminMenuPage() {
             <button
               type="submit"
               disabled={saving}
-              className="w-full mt-3 py-3 bg-gradient-to-r from-gold-400 to-gold-500 hover:from-gold-300 hover:to-gold-400 text-ink-950 font-bold rounded-xl text-xs shadow-md shadow-gold-500/20 flex items-center justify-center space-x-1.5 transition disabled:opacity-50"
+              className="w-full mt-3 py-3 bg-gradient-to-r from-gold-400 to-gold-500 hover:from-gold-300 hover:to-gold-400 text-white font-bold rounded-xl text-xs shadow-md shadow-gold-500/20 flex items-center justify-center space-x-1.5 transition disabled:opacity-50"
             >
               <Plus className="w-4 h-4" />
               <span>{saving ? 'Adding Dish...' : 'Add Dish to Menu'}</span>

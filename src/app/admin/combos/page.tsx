@@ -172,7 +172,7 @@ export default function AdminCombosPage() {
 
         <button
           onClick={openCreateModal}
-          className="px-4 py-2 bg-gold-500 hover:bg-gold-400 text-ink-950 rounded-xl text-xs font-bold shadow-sm flex items-center space-x-1.5 transition self-start sm:self-auto"
+          className="px-4 py-2 bg-gold-500 hover:bg-gold-400 text-white rounded-xl text-xs font-bold shadow-sm flex items-center space-x-1.5 transition self-start sm:self-auto"
         >
           <Plus className="w-4 h-4" />
           <span>Create New Combo / Thali</span>
@@ -205,7 +205,7 @@ export default function AdminCombosPage() {
               }}
               className={`flex-1 py-2 rounded-xl text-xs font-bold transition ${
                 typeFilter === tab
-                  ? 'bg-gold-500 text-ink-950 shadow-sm'
+                  ? 'bg-gold-500 text-white shadow-sm'
                   : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
               }`}
             >
@@ -463,7 +463,7 @@ export default function AdminCombosPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-4 py-2 bg-gold-500 hover:bg-gold-400 text-ink-950 rounded-xl text-xs font-bold shadow-sm transition disabled:opacity-50"
+                  className="px-4 py-2 bg-gold-500 hover:bg-gold-400 text-white rounded-xl text-xs font-bold shadow-sm transition disabled:opacity-50"
                 >
                   {submitting ? 'Saving...' : editingId ? 'Update Combo' : 'Create Combo'}
                 </button>

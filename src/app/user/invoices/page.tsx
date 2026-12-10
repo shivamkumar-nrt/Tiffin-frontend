@@ -151,13 +151,13 @@ export default function UserInvoicesPage() {
     <div className="space-y-6">
       {/* Monthly Settlement Banner (25th - 30th) */}
       {isReminderPeriod && (
-        <div className="bg-gradient-to-r from-amber-500 via-gold-500 to-amber-600 rounded-2xl p-4 text-ink-950 shadow-lg shadow-gold-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="bg-gradient-to-r from-amber-500 via-gold-500 to-amber-600 rounded-2xl p-4 text-white shadow-lg shadow-gold-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center space-x-3">
             <div className="p-2 bg-white/20 rounded-xl">
-              <Bell className="w-5 h-5 text-ink-950 animate-bounce" />
+              <Bell className="w-5 h-5 text-white animate-bounce" />
             </div>
             <div>
-              <div className="text-xs font-black uppercase tracking-wider text-ink-950/70">
+              <div className="text-xs font-black uppercase tracking-wider text-white/70">
                 Monthly Billing Settlement Window (25th - 30th)
               </div>
               <p className="text-xs font-semibold mt-0.5">
@@ -199,7 +199,7 @@ export default function UserInvoicesPage() {
 
           <button
             onClick={() => setIsPaymentModalOpen(true)}
-            className="px-4 py-2 bg-gradient-to-r from-gold-400 to-gold-500 hover:from-gold-300 hover:to-gold-400 text-ink-950 rounded-xl text-xs font-bold shadow-sm flex items-center space-x-1.5 transition"
+            className="px-4 py-2 bg-gradient-to-r from-gold-400 to-gold-500 hover:from-gold-300 hover:to-gold-400 text-white rounded-xl text-xs font-bold shadow-sm flex items-center space-x-1.5 transition"
           >
             <Plus className="w-4 h-4" />
             <span>Submit Payment / UTR</span>
@@ -220,7 +220,7 @@ export default function UserInvoicesPage() {
           onClick={() => setActiveTab('INVOICES')}
           className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center space-x-2 ${
             activeTab === 'INVOICES'
-              ? 'bg-gold-500 text-ink-950 shadow-sm'
+              ? 'bg-gold-500 text-white shadow-sm'
               : 'bg-ink-850 text-stone-600 hover:bg-stone-100 border border-stone-200'
           }`}
         >
@@ -232,7 +232,7 @@ export default function UserInvoicesPage() {
           onClick={() => setActiveTab('PAYMENTS')}
           className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center space-x-2 ${
             activeTab === 'PAYMENTS'
-              ? 'bg-gold-500 text-ink-950 shadow-sm'
+              ? 'bg-gold-500 text-white shadow-sm'
               : 'bg-ink-850 text-stone-600 hover:bg-stone-100 border border-stone-200'
           }`}
         >
@@ -336,7 +336,7 @@ export default function UserInvoicesPage() {
                               </button>
                               <button
                                 onClick={() => handleDownloadPdf(inv.id)}
-                                className="px-2.5 py-1 bg-gold-500 hover:bg-gold-400 text-ink-950 rounded-lg text-xs font-bold transition flex items-center space-x-1 shadow-sm"
+                                className="px-2.5 py-1 bg-gold-500 hover:bg-gold-400 text-white rounded-lg text-xs font-bold transition flex items-center space-x-1 shadow-sm"
                               >
                                 <Download className="w-3.5 h-3.5" />
                                 <span>PDF</span>

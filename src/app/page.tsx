@@ -39,7 +39,7 @@ export default function PublicHomePage() {
   const filteredCombos = combos.filter((c) => activeTab === 'ALL' || c.tiffinType === activeTab);
 
   return (
-    <div className="min-h-screen text-stone-800 selection:bg-gold-300 selection:text-ink-950 overflow-x-hidden">
+    <div className="min-h-screen text-stone-800 selection:bg-gold-300 selection:text-white overflow-x-hidden">
       {/* Navbar */}
       <motion.nav
         initial={{ y: -80, opacity: 0 }}
@@ -74,7 +74,7 @@ export default function PublicHomePage() {
             {user ? (
               <Link
                 href={isAdmin ? '/admin' : '/user'}
-                className="px-6 py-2.5 bg-gradient-to-r from-gold-500 to-gold-400 text-ink-950 rounded-xl text-sm font-extrabold shadow-lg shadow-gold-500/30 flex items-center space-x-2 transition transform hover:scale-105 border border-white/50"
+                className="px-6 py-2.5 bg-gradient-to-r from-gold-500 to-gold-400 text-white rounded-xl text-sm font-extrabold shadow-lg shadow-gold-500/30 flex items-center space-x-2 transition transform hover:scale-105 border border-white/50"
               >
                 <span>Portal ({user.fullName.split(' ')[0]})</span>
                 <ArrowRight className="w-4 h-4" />
@@ -84,7 +84,7 @@ export default function PublicHomePage() {
                 <Link href="/login" className="px-4 py-2 text-sm font-bold text-stone-600 hover:text-gold-800 transition">Sign In</Link>
                 <Link
                   href="/login"
-                  className="px-6 py-2.5 bg-gradient-to-r from-gold-500 to-gold-400 text-ink-950 rounded-xl text-sm font-extrabold shadow-lg shadow-gold-500/30 flex items-center space-x-2 transition transform hover:scale-105 border border-white/50"
+                  className="px-6 py-2.5 bg-gradient-to-r from-gold-500 to-gold-400 text-white rounded-xl text-sm font-extrabold shadow-lg shadow-gold-500/30 flex items-center space-x-2 transition transform hover:scale-105 border border-white/50"
                 >
                   <span>Order Now</span>
                   <ArrowRight className="w-4 h-4" />
@@ -142,7 +142,7 @@ export default function PublicHomePage() {
               <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
                 <Link
                   href="/login"
-                  className="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-gold-500 to-gold-400 text-ink-950 rounded-full text-base font-extrabold shadow-[0_12px_30px_-8px_rgba(233,174,18,0.7)] flex items-center justify-center space-x-2.5 transition-all transform hover:-translate-y-1 border border-white/60"
+                  className="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-gold-500 to-gold-400 text-white rounded-full text-base font-extrabold shadow-[0_12px_30px_-8px_rgba(138,5,255,0.7)] flex items-center justify-center space-x-2.5 transition-all transform hover:-translate-y-1 border border-white/60"
                 >
                   <Utensils className="w-5 h-5" />
                   <span>Start Your Subscription</span>
@@ -219,7 +219,7 @@ export default function PublicHomePage() {
                   onClick={() => setActiveTab(tab)}
                   className={`px-5 sm:px-6 py-2.5 rounded-xl text-sm font-extrabold transition-all ${
                     activeTab === tab
-                      ? 'bg-gradient-to-r from-gold-500 to-gold-400 text-ink-950 shadow-md shadow-gold-500/40'
+                      ? 'bg-gradient-to-r from-gold-500 to-gold-400 text-white shadow-md shadow-gold-500/40'
                       : 'text-stone-500 hover:text-gold-800'
                   }`}
                 >
@@ -277,7 +277,7 @@ export default function PublicHomePage() {
                       </div>
                       <Link
                         href="/login"
-                        className="mt-7 relative z-10 w-full py-3.5 bg-gradient-to-r from-gold-500 to-gold-400 text-ink-950 rounded-2xl text-sm font-extrabold flex items-center justify-center space-x-2 transition-all shadow-lg shadow-gold-500/30 hover:shadow-xl hover:brightness-105"
+                        className="mt-7 relative z-10 w-full py-3.5 bg-gradient-to-r from-gold-500 to-gold-400 text-white rounded-2xl text-sm font-extrabold flex items-center justify-center space-x-2 transition-all shadow-lg shadow-gold-500/30 hover:shadow-xl hover:brightness-105"
                       >
                         <span>Order This Thali</span>
                         <ArrowRight className="w-4 h-4" />
@@ -342,8 +342,8 @@ export default function PublicHomePage() {
         <div className="absolute -top-24 -left-16 w-72 h-72 rounded-full bg-ink-900/40 blur-3xl" />
         <div className="absolute -bottom-24 -right-10 w-80 h-80 rounded-full bg-gold-500/30 blur-3xl" />
         <div className="max-w-5xl mx-auto px-4 text-center space-y-7 relative z-10">
-          <h2 className="font-display text-4xl sm:text-6xl font-extrabold tracking-tight text-ink-950">Craving Good Food?</h2>
-          <p className="text-lg sm:text-xl text-ink-950/80 max-w-2xl mx-auto font-bold">
+          <h2 className="font-display text-4xl sm:text-6xl font-extrabold tracking-tight text-white">Craving Good Food?</h2>
+          <p className="text-lg sm:text-xl text-white/80 max-w-2xl mx-auto font-bold">
             Join 500+ others and upgrade your daily meals today.
           </p>
           <Link
