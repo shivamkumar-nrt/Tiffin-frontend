@@ -76,7 +76,8 @@ h1[class], h2[class], h3[class], .font-display[class] {
 }
 
 /* Decorative accent gradients become flat Render purple panels */
-:not(button):not(a)[class*='from-gold-'][class*='bg-gradient']:not(.bg-clip-text) {
+/* (only panels with white text; soft glows and light banners keep their gradient) */
+:not(button):not(a)[class*='from-gold-'][class*='bg-gradient'][class~='text-white']:not(.bg-clip-text) {
   background-image: none;
   background-color: rgb(var(--c-gold-500));
 }
@@ -167,8 +168,28 @@ h1[class], h2[class], h3[class], .font-display[class] {
 }
 /* Headline "burn": text sharpens from a blur while lifting into place */
 @keyframes rd-burn {
-  from { opacity: 0; filter: blur(6px); transform: translateY(0.32em); }
+  from { opacity: 0; filter: blur(10px); transform: translateY(0.4em); }
   to { opacity: 1; filter: none; transform: none; }
+}
+@keyframes rd-rise {
+  from { opacity: 0; transform: translateY(24px); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+@keyframes rd-card {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes rd-row {
+  from { opacity: 0; transform: translateX(-12px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes rd-drift {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes rd-kenburns {
+  from { transform: scale(1.12); opacity: 0.4; }
+  to { transform: none; opacity: 1; }
 }
 @keyframes rd-tooltip {
   from { opacity: 0; transform: translateX(-2px); }
@@ -177,26 +198,72 @@ h1[class], h2[class], h3[class], .font-display[class] {
 
 @media (prefers-reduced-motion: no-preference) {
   /* Generic enter animations used across the app (no plugin needed) */
-  .animate-in { animation: rd-fade-up 0.36s var(--ease-out-expo) both; }
+  .animate-in { animation: rd-fade-up 0.36s var(--ease-out-expo) backwards; }
   .animate-in.fade-in:not(.zoom-in):not([class*='slide-in-from']) { animation-name: rd-fade-in; animation-duration: 0.15s; }
   .animate-in.zoom-in, .animate-in[class*='zoom-in-'] { animation-name: rd-zoom-in; animation-duration: 0.22s; }
   .animate-in.slide-in-from-left { animation-name: rd-slide-left; animation-duration: 0.28s; }
 
-  /* Page enter: headings burn in, then sections rise one after another */
+  /* Page enter: headings burn in, then sections, cards, grid items and table rows rise in turn */
   .rd-page h1, .rd-page h2:first-of-type, .rd-hero h1 {
-    animation: rd-burn 0.64s var(--ease-out-expo) both;
+    animation: rd-burn 0.9s var(--ease-out-expo) backwards;
   }
   .rd-page > * > * {
-    animation: rd-fade-up 0.5s var(--ease-out-expo) both;
+    animation: rd-rise 0.8s var(--ease-out-expo) backwards;
   }
   .rd-page > * > *:nth-child(1) { animation-delay: 0ms; }
-  .rd-page > * > *:nth-child(2) { animation-delay: 60ms; }
-  .rd-page > * > *:nth-child(3) { animation-delay: 120ms; }
-  .rd-page > * > *:nth-child(4) { animation-delay: 180ms; }
-  .rd-page > * > *:nth-child(5) { animation-delay: 240ms; }
-  .rd-page > * > *:nth-child(n + 6) { animation-delay: 300ms; }
+  .rd-page > * > *:nth-child(2) { animation-delay: 90ms; }
+  .rd-page > * > *:nth-child(3) { animation-delay: 180ms; }
+  .rd-page > * > *:nth-child(4) { animation-delay: 270ms; }
+  .rd-page > * > *:nth-child(5) { animation-delay: 360ms; }
+  .rd-page > * > *:nth-child(n + 6) { animation-delay: 450ms; }
 
-  .rd-tooltip { animation: rd-tooltip 0.15s var(--ease-std) both; }
+  /* Cards inside grids pop in one by one */
+  .rd-page .grid > *,
+  .rd-reveal[data-in] .grid > *,
+  .rd-reveal[data-in] ol > li {
+    animation: rd-card 0.7s var(--ease-out-expo) backwards;
+  }
+  :is(.rd-page, .rd-reveal[data-in]) :is(.grid, ol) > *:nth-child(1) { animation-delay: 120ms; }
+  :is(.rd-page, .rd-reveal[data-in]) :is(.grid, ol) > *:nth-child(2) { animation-delay: 190ms; }
+  :is(.rd-page, .rd-reveal[data-in]) :is(.grid, ol) > *:nth-child(3) { animation-delay: 260ms; }
+  :is(.rd-page, .rd-reveal[data-in]) :is(.grid, ol) > *:nth-child(4) { animation-delay: 330ms; }
+  :is(.rd-page, .rd-reveal[data-in]) :is(.grid, ol) > *:nth-child(5) { animation-delay: 400ms; }
+  :is(.rd-page, .rd-reveal[data-in]) :is(.grid, ol) > *:nth-child(6) { animation-delay: 470ms; }
+  :is(.rd-page, .rd-reveal[data-in]) :is(.grid, ol) > *:nth-child(n + 7) { animation-delay: 540ms; }
+
+  /* Table rows sweep in */
+  .rd-page tbody tr { animation: rd-row 0.5s var(--ease-out-expo) backwards; }
+  .rd-page tbody tr:nth-child(1) { animation-delay: 150ms; }
+  .rd-page tbody tr:nth-child(2) { animation-delay: 190ms; }
+  .rd-page tbody tr:nth-child(3) { animation-delay: 230ms; }
+  .rd-page tbody tr:nth-child(4) { animation-delay: 270ms; }
+  .rd-page tbody tr:nth-child(5) { animation-delay: 310ms; }
+  .rd-page tbody tr:nth-child(6) { animation-delay: 350ms; }
+  .rd-page tbody tr:nth-child(7) { animation-delay: 390ms; }
+  .rd-page tbody tr:nth-child(n + 8) { animation-delay: 430ms; }
+
+  /* Marquee (Render "stack drift") */
+  .rd-marquee { animation: rd-drift 40s linear infinite; }
+  .rd-marquee-wrap:hover .rd-marquee { animation-play-state: paused; }
+
+  .rd-tooltip { animation: rd-tooltip 0.15s var(--ease-std) backwards; }
+
+  /* Word-by-word headline burn (see <BurnText />) */
+  .rd-burn-word { display: inline-block; animation: rd-burn 0.9s var(--ease-out-expo) backwards; }
+  .rd-burn { animation: rd-burn 0.9s var(--ease-out-expo) backwards; }
+
+  /* Children rise one after another (forms, lists) */
+  .rd-stagger > * { animation: rd-fade-up 0.6s var(--ease-out-expo) backwards; }
+  .rd-stagger > *:nth-child(1) { animation-delay: 80ms; }
+  .rd-stagger > *:nth-child(2) { animation-delay: 140ms; }
+  .rd-stagger > *:nth-child(3) { animation-delay: 200ms; }
+  .rd-stagger > *:nth-child(4) { animation-delay: 260ms; }
+  .rd-stagger > *:nth-child(5) { animation-delay: 320ms; }
+  .rd-stagger > *:nth-child(6) { animation-delay: 380ms; }
+  .rd-stagger > *:nth-child(n + 7) { animation-delay: 440ms; }
+
+  /* Slow settle-in zoom for hero photos */
+  .rd-kenburns { animation: rd-kenburns 2.4s var(--ease-out-expo) backwards; }
 
   /* Scroll reveal (landing page) */
   .rd-reveal {
@@ -232,3 +299,12 @@ h1[class], h2[class], h3[class], .font-display[class] {
 .brand-logo-dark { display: none; }
 [data-theme='dark'] .brand-logo-light { display: none; }
 [data-theme='dark'] .brand-logo-dark { display: inline-block; }
+
+
+/* Render-style card spotlight: a soft purple glow follows the pointer over cards
+   (position set by <MotionEffects />; background layer only, so layout is untouched) */
+.rd-spot-on {
+  background-image: radial-gradient(260px circle at var(--mx) var(--my), rgb(var(--c-gold-500) / 0.10), transparent 70%) !important;
+  border-color: rgb(var(--c-stone-300)) !important;
+  transition: border-color 150ms var(--ease-std);
+}

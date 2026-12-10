@@ -3,27 +3,22 @@
 import React, { useState } from 'react';
 import { useAuth } from '@/context/AuthContext';
 import { authService } from '@/services/api';
-import {
-  User,
-  Mail,
-  Lock,
-  Phone,
-  ArrowRight,
-  AlertCircle,
-  CheckCircle,
-  Sparkles,
-  UserPlus,
-  LogIn,
-  ChefHat,
-  Receipt,
-  HeartHandshake
-} from 'lucide-react';
+import { User, Mail, Lock, Phone, ArrowRight, AlertCircle, CheckCircle, ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
 import { useToast } from '@/context/ToastContext';
 import Loader from '@/components/Loader';
-import ThaliShowcase from '@/components/ThaliShowcase';
 import ThemeToggle from '@/components/ThemeToggle';
 import BrandLogo from '@/components/BrandLogo';
+import BurnText from '@/components/BurnText';
+import { SITE } from '@/lib/site';
+
+const HERO_IMG =
+  'https://images.unsplash.com/photo-1546833999-b9f581a1996d?q=80&w=1800&auto=format&fit=crop';
+
+const inputCls =
+  'w-full h-10 pl-10 pr-3 bg-ink-900 border border-stone-300 rounded-sm text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 transition-colors';
+const labelCls = 'block text-[11px] uppercase text-stone-500 mb-1.5';
+const iconCls = 'w-4 h-4 text-stone-400 absolute left-3 top-3 pointer-events-none';
 
 export const LoginView: React.FC = () => {
   const { login } = useAuth();
@@ -102,301 +97,199 @@ export const LoginView: React.FC = () => {
     }
   };
 
+  const switchMode = (m: 'LOGIN' | 'SIGNUP') => {
+    setMode(m);
+    setError(null);
+    setSuccessMsg(null);
+  };
+
   return (
-    <div className="fixed inset-0 z-40 overflow-hidden grid grid-cols-1 grid-rows-[auto_minmax(0,1fr)] lg:grid-rows-1 lg:grid-cols-12">
+    <div className="fixed inset-0 z-40 overflow-hidden grid grid-cols-1 grid-rows-[auto_minmax(0,1fr)] lg:grid-rows-1 lg:grid-cols-12 bg-ink-900">
       <ThemeToggle className="absolute top-3 right-3 z-50" />
-      {/* Fullscreen Animated Bar Loader on API call */}
       {loading && (
         <Loader
           fullScreen
           text={mode === 'LOGIN' ? 'Signing into your account...' : 'Creating your account & logging in...'}
         />
       )}
-      {/* Left Hero Showcase (Full showcase on LG, compact top banner on mobile) */}
-      <div className="lg:col-span-7 bg-gradient-to-br from-gold-200/80 via-ink-900/50 to-gold-100/80 backdrop-blur-sm p-4 sm:p-6 lg:p-10 flex flex-col justify-between relative overflow-hidden min-h-0 text-stone-800">
-        {/* Ambient Glows */}
-        <div className="absolute -top-32 -left-32 w-96 h-96 bg-gold-300/50 rounded-full blur-3xl pointer-events-none"></div>
-        <div className="absolute -bottom-32 -right-32 w-96 h-96 bg-gold-300/40 rounded-full blur-3xl pointer-events-none"></div>
 
-        {/* Top Brand Logo */}
+      {/* Left: full-bleed food photo with dark overlay (always dark tokens inside) */}
+      <aside
+        data-theme="dark"
+        className="lg:col-span-7 relative overflow-hidden min-h-0 text-white flex flex-col justify-between p-5 sm:p-8 lg:p-12 h-44 sm:h-56 lg:h-auto"
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={HERO_IMG}
+          alt="Home-style Indian thali with dal, sabzi, rice and roti"
+          className="rd-kenburns absolute inset-0 w-full h-full object-cover"
+          fetchPriority="high"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-black/30" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/20 to-transparent" />
+        {/* faint grid, like the rest of the site */}
+        <div
+          aria-hidden
+          className="absolute inset-0 opacity-[0.07]"
+          style={{
+            backgroundImage:
+              'linear-gradient(to right, #fff 1px, transparent 1px), linear-gradient(to bottom, #fff 1px, transparent 1px)',
+            backgroundSize: '64px 64px',
+          }}
+        />
+
         <div className="relative z-10 flex items-center justify-between">
           <Link href="/" aria-label="NetDine home" className="flex items-center">
             <BrandLogo className="h-9 sm:h-11 w-auto" priority />
           </Link>
-
           <Link
             href="/"
-            className="px-3 py-1.5 rounded-xl bg-ink-900/70 hover:bg-ink-700 text-xs font-semibold text-gold-800 border border-gold-200 transition backdrop-blur-md flex items-center space-x-1"
+            className="rd-slide hidden sm:flex items-center gap-1.5 px-3 h-8 rounded-sm text-xs text-white/80 hover:text-white border border-white/20"
           >
-            <span>← Home</span>
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>Home</span>
           </Link>
         </div>
 
-        {/* Center Showcase Content (Hidden on small mobile, visible on lg) */}
-        <div className="relative z-10 my-2 lg:my-3 space-y-3 lg:space-y-4 max-w-xl hidden lg:flex lg:flex-col flex-1 min-h-0">
-          <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-ink-900/70 border border-gold-200 text-gold-700 text-xs font-bold backdrop-blur-md">
-            <Sparkles className="w-3.5 h-3.5 text-gold-400" />
-            <span>Pure, Fresh & Home-Style Meals</span>
-          </div>
-
-          <h2 className="font-display text-3xl lg:text-4xl font-extrabold tracking-tight text-gold-900 leading-tight">
-            Delicious Daily Meals, <br />
-            <span className="bg-gradient-to-r from-gold-600 via-gold-500 to-gold-500 bg-clip-text text-transparent">
-              Managed Seamlessly.
-            </span>
-          </h2>
-
-          <p className="text-sm text-stone-600 leading-relaxed">
-            Order healthy Full & Half Thalis, explore special custom combos, track daily food consumption records, and view automatic tax invoices.
+        <div className="relative z-10 space-y-5 max-w-xl">
+          <p className="text-[11px] uppercase text-gold-300 rd-burn">Daily tiffin service</p>
+          <h1 className="font-display text-3xl sm:text-4xl lg:text-6xl leading-[1.02] text-white">
+            <BurnText text="Home-style meals," delay={120} />
+            <br />
+            <BurnText text="delivered every day." delay={400} className="text-gold-300" />
+          </h1>
+          <p className="hidden lg:block text-sm text-white/70 leading-relaxed max-w-md rd-burn" style={{ animationDelay: '700ms' }}>
+            Order full or half thalis for lunch and dinner, track every meal and pay your monthly balance by UPI —
+            with an instant PDF invoice every time.
           </p>
-
-          <div className="flex-1 min-h-[11rem] max-h-80 -mx-6"><ThaliShowcase compact /></div>
-
-          {/* Value Proposition Cards */}
-          <div className="space-y-3 pt-1 [@media(max-height:860px)]:hidden">
-            <div className="flex items-start space-x-3.5 p-3.5 rounded-2xl bg-ink-900/70 border border-gold-200 backdrop-blur-md shadow-sm">
-              <div className="w-9 h-9 rounded-xl bg-gold-100 flex items-center justify-center text-gold-700 flex-shrink-0 mt-0.5">
-                <ChefHat className="w-5 h-5" />
-              </div>
-              <div>
-                <h4 className="text-xs font-bold text-gold-900">Curated Thalis & Combos</h4>
-                <p className="text-[11px] text-stone-500 mt-0.5">
-                  Soft rotis, rich paneer dishes, dal tadka, jeera rice, sweets & fresh salad.
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-start space-x-3.5 p-3.5 rounded-2xl bg-ink-900/70 border border-gold-200 backdrop-blur-md shadow-sm">
-              <div className="w-9 h-9 rounded-xl bg-amber-100 flex items-center justify-center text-amber-600 flex-shrink-0 mt-0.5">
-                <Receipt className="w-5 h-5" />
-              </div>
-              <div>
-                <h4 className="text-xs font-bold text-gold-900">Transparent Account & Invoicing</h4>
-                <p className="text-[11px] text-stone-500 mt-0.5">
-                  Automated running ledger, locked pricing snapshots, and 1-click PDF invoices.
-                </p>
-              </div>
-            </div>
-          </div>
+          <ul className="hidden lg:flex flex-wrap gap-x-6 gap-y-2 pt-2 text-[11px] uppercase text-white/60">
+            {[`Lunch ${SITE.timings.lunch}`, `Dinner ${SITE.timings.dinner}`, 'UPI payments'].map((t, i) => (
+              <li key={t} className="flex items-center gap-2 rd-burn" style={{ animationDelay: `${850 + i * 80}ms` }}>
+                <span className="w-1.5 h-1.5 rounded-full bg-gold-400" /> {t}
+              </li>
+            ))}
+          </ul>
         </div>
+      </aside>
 
-        {/* Bottom Social Proof */}
-        <div className="relative z-10 pt-4 lg:pt-6 border-t border-gold-200 flex items-center justify-between text-xs text-stone-500">
-          <div className="flex items-center space-x-2">
-            <HeartHandshake className="w-4 h-4 text-gold-600" />
-            <span className="text-[11px] sm:text-xs">Hygienic Kitchen • Fast Delivery</span>
-          </div>
-          <span className="font-bold text-gold-900 text-[11px] sm:text-xs">4.9 ★ Rating</span>
-        </div>
-      </div>
-
-      {/* Right Auth Card Panel */}
-      <div className="lg:col-span-5 bg-ink-900/60 backdrop-blur-md p-4 sm:p-6 lg:p-8 flex flex-col justify-center border-l border-gold-200/70 overflow-y-auto min-h-0">
-        <div className="max-w-md w-full mx-auto space-y-4 sm:space-y-5">
-          {/* Header Title */}
+      {/* Right: auth form */}
+      <main className="lg:col-span-5 bg-ink-900 border-l border-stone-200 p-5 sm:p-8 lg:p-12 flex flex-col justify-center overflow-y-auto min-h-0">
+        <div key={mode} className="rd-stagger max-w-sm w-full mx-auto space-y-6">
           <div>
-            <h3 className="text-xl sm:text-2xl font-black text-stone-900 tracking-tight">
-              {mode === 'LOGIN' ? 'Sign In to Your Account' : 'Create an Account'}
-            </h3>
-            <p className="text-xs text-stone-500 mt-1">
+            <h2 className="font-display text-3xl text-stone-900">
+              {mode === 'LOGIN' ? 'Sign in to NetDine' : 'Create your account'}
+            </h2>
+            <p className="text-sm text-stone-500 mt-1.5">
               {mode === 'LOGIN'
-                ? 'Enter your credentials to access your portal.'
-                : 'Join now to place your daily tiffin orders with custom thalis.'}
+                ? 'Welcome back. Enter your details to open your dashboard.'
+                : 'Start ordering home-style tiffin in under a minute.'}
             </p>
           </div>
 
-          {/* Tab Switcher */}
-          <div className="grid grid-cols-2 p-1.5 bg-stone-200/70 rounded-2xl">
-            <button
-              type="button"
-              onClick={() => {
-                setMode('LOGIN');
-                setError(null);
-                setSuccessMsg(null);
-              }}
-              className={`py-2.5 text-xs font-bold rounded-xl transition flex items-center justify-center space-x-1.5 ${
-                mode === 'LOGIN'
-                  ? 'bg-ink-850 text-gold-600 shadow-sm'
-                  : 'text-stone-600 hover:text-stone-900'
-              }`}
-            >
-              <LogIn className="w-3.5 h-3.5" />
-              <span>Sign In</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                setMode('SIGNUP');
-                setError(null);
-                setSuccessMsg(null);
-              }}
-              className={`py-2.5 text-xs font-bold rounded-xl transition flex items-center justify-center space-x-1.5 ${
-                mode === 'SIGNUP'
-                  ? 'bg-ink-850 text-gold-600 shadow-sm'
-                  : 'text-stone-600 hover:text-stone-900'
-              }`}
-            >
-              <UserPlus className="w-3.5 h-3.5" />
-              <span>Sign Up (New User)</span>
-            </button>
+          {/* Tabs (underline style) */}
+          <div role="tablist" className="grid grid-cols-2 border-b border-stone-200 text-sm">
+            {(['LOGIN', 'SIGNUP'] as const).map((m) => (
+              <button
+                key={m}
+                type="button"
+                role="tab"
+                aria-selected={mode === m}
+                onClick={() => switchMode(m)}
+                className={`relative pb-3 transition-colors ${mode === m ? 'text-stone-900 font-medium' : 'text-stone-400 hover:text-stone-900'}`}
+              >
+                {m === 'LOGIN' ? 'Sign in' : 'Sign up'}
+                <span
+                  className={`absolute left-0 right-0 -bottom-px h-[2px] bg-gold-500 origin-left transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                    mode === m ? 'scale-x-100' : 'scale-x-0'
+                  }`}
+                />
+              </button>
+            ))}
           </div>
 
-          {error && (
-            <div className="p-3.5 bg-red-50 border border-red-200 rounded-2xl flex items-center space-x-2 text-xs text-red-700 font-medium">
-              <AlertCircle className="w-4 h-4 text-red-500 flex-shrink-0" />
-              <span>{error}</span>
+          {(error || successMsg) && (
+            <div
+              className={`px-3 py-2.5 border rounded-sm flex items-center gap-2 text-xs animate-in fade-in ${
+                error ? 'bg-red-50 border-red-200 text-red-700' : 'bg-green-50 border-green-200 text-green-800'
+              }`}
+            >
+              {error ? <AlertCircle className="w-4 h-4 shrink-0" /> : <CheckCircle className="w-4 h-4 shrink-0" />}
+              <span>{error || successMsg}</span>
             </div>
           )}
 
-          {successMsg && (
-            <div className="p-3.5 bg-gold-50 border border-gold-200 rounded-2xl flex items-center space-x-2 text-xs text-gold-800 font-bold">
-              <CheckCircle className="w-4 h-4 text-gold-600 flex-shrink-0" />
-              <span>{successMsg}</span>
-            </div>
+          {mode === 'LOGIN' ? (
+            <form className="rd-stagger space-y-4" onSubmit={handleLogin}>
+              <div>
+                <label htmlFor="email" className={labelCls}>Email address</label>
+                <div className="relative">
+                  <Mail className={iconCls} />
+                  <input id="email" type="email" required name="email" autoComplete="email" value={email}
+                    onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" className={inputCls} />
+                </div>
+              </div>
+              <div>
+                <label htmlFor="password" className={labelCls}>Password</label>
+                <div className="relative">
+                  <Lock className={iconCls} />
+                  <input id="password" type="password" required name="password" autoComplete="current-password" value={password}
+                    onChange={(e) => setPassword(e.target.value)} placeholder="Your password" className={inputCls} />
+                </div>
+              </div>
+              <button type="submit" disabled={loading}
+                className="w-full h-10 px-4 bg-gold-500 text-white text-sm flex items-center justify-between disabled:opacity-50">
+                <span>{loading ? 'Signing in...' : 'Sign in'}</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </form>
+          ) : (
+            <form className="rd-stagger space-y-4" onSubmit={handleSignup} autoComplete="off">
+              <div>
+                <label htmlFor="fullname" className={labelCls}>Full name <span className="text-red-500">*</span></label>
+                <div className="relative">
+                  <User className={iconCls} />
+                  <input id="fullname" type="text" required name="fullname" autoComplete="name" value={fullName}
+                    onChange={(e) => setFullName(e.target.value)} placeholder="e.g. Rahul Sharma" className={inputCls} />
+                </div>
+              </div>
+              <div>
+                <label htmlFor="signup_email" className={labelCls}>Email address <span className="text-red-500">*</span></label>
+                <div className="relative">
+                  <Mail className={iconCls} />
+                  <input id="signup_email" type="email" required name="signup_email" autoComplete="email" value={signupEmail}
+                    onChange={(e) => setSignupEmail(e.target.value)} placeholder="e.g. rahul@gmail.com" className={inputCls} />
+                </div>
+              </div>
+              <div>
+                <label htmlFor="signup_pwd" className={labelCls}>Password <span className="text-red-500">*</span></label>
+                <div className="relative">
+                  <Lock className={iconCls} />
+                  <input id="signup_pwd" type="password" required minLength={6} name="signup_pwd" autoComplete="new-password"
+                    value={signupPassword} onChange={(e) => setSignupPassword(e.target.value)} placeholder="At least 6 characters" className={inputCls} />
+                </div>
+              </div>
+              <div>
+                <label htmlFor="signup_phone" className={labelCls}>Phone number</label>
+                <div className="relative">
+                  <Phone className={iconCls} />
+                  <input id="signup_phone" type="tel" name="signup_phone" autoComplete="tel" value={phone}
+                    onChange={(e) => setPhone(e.target.value)} placeholder="+91 98765 43210" className={inputCls} />
+                </div>
+              </div>
+              <button type="submit" disabled={loading}
+                className="w-full h-10 px-4 bg-gold-500 text-white text-sm flex items-center justify-between disabled:opacity-50">
+                <span>{loading ? 'Creating account...' : 'Create account & start ordering'}</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </form>
           )}
 
-          {/* Form Area */}
-          <div className="bg-ink-850 p-6 rounded-3xl border border-stone-200 shadow-xl shadow-stone-200/50">
-            {mode === 'LOGIN' ? (
-              <form className="space-y-4" onSubmit={handleLogin}>
-                <div>
-                  <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1.5">
-                    Email Address
-                  </label>
-                  <div className="relative">
-                    <Mail className="w-4 h-4 text-stone-400 absolute left-3.5 top-3.5" />
-                    <input
-                      type="email"
-                      required
-                      name="email"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="Enter your email"
-                      className="w-full pl-10 pr-3.5 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-gold-500 focus:bg-ink-700 transition"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1.5">
-                    Password
-                  </label>
-                  <div className="relative">
-                    <Lock className="w-4 h-4 text-stone-400 absolute left-3.5 top-3.5" />
-                    <input
-                      type="password"
-                      required
-                      name="password"
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                      placeholder="Enter your password"
-                      className="w-full pl-10 pr-3.5 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-gold-500 focus:bg-ink-700 transition"
-                    />
-                  </div>
-                </div>
-
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="w-full mt-2 py-3.5 px-4 bg-gradient-to-r from-gold-400 to-gold-500 hover:from-gold-300 hover:to-gold-400 text-white font-bold rounded-xl text-xs shadow-md shadow-gold-500/20 flex items-center justify-center space-x-2 transition disabled:opacity-50"
-                >
-                  <span>{loading ? 'Signing In...' : 'Sign In'}</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-              </form>
-            ) : (
-              /* Sign Up Form */
-              <form className="space-y-3.5" onSubmit={handleSignup} autoComplete="off">
-                <div>
-                  <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1">
-                    Full Name <span className="text-red-500">*</span>
-                  </label>
-                  <div className="relative">
-                    <User className="w-4 h-4 text-stone-400 absolute left-3.5 top-3.5" />
-                    <input
-                      type="text"
-                      required
-                      name="fullname"
-                      autoComplete="off"
-                      value={fullName}
-                      onChange={(e) => setFullName(e.target.value)}
-                      placeholder="e.g. Rahul Sharma"
-                      className="w-full pl-10 pr-3.5 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-gold-500 focus:bg-ink-700 transition"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1">
-                    Email Address <span className="text-red-500">*</span>
-                  </label>
-                  <div className="relative">
-                    <Mail className="w-4 h-4 text-stone-400 absolute left-3.5 top-3.5" />
-                    <input
-                      type="email"
-                      required
-                      name="signup_email"
-                      autoComplete="off"
-                      value={signupEmail}
-                      onChange={(e) => setSignupEmail(e.target.value)}
-                      placeholder="e.g. rahul@gmail.com"
-                      className="w-full pl-10 pr-3.5 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-gold-500 focus:bg-ink-700 transition"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1">
-                    Password <span className="text-red-500">*</span>
-                  </label>
-                  <div className="relative">
-                    <Lock className="w-4 h-4 text-stone-400 absolute left-3.5 top-3.5" />
-                    <input
-                      type="password"
-                      required
-                      minLength={6}
-                      name="signup_pwd"
-                      autoComplete="new-password"
-                      value={signupPassword}
-                      onChange={(e) => setSignupPassword(e.target.value)}
-                      placeholder="At least 6 characters"
-                      className="w-full pl-10 pr-3.5 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-gold-500 focus:bg-ink-700 transition"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1">
-                    Phone Number
-                  </label>
-                  <div className="relative">
-                    <Phone className="w-4 h-4 text-stone-400 absolute left-3.5 top-3.5" />
-                    <input
-                      type="tel"
-                      name="signup_phone"
-                      autoComplete="off"
-                      value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
-                      placeholder="+91 9876543210"
-                      className="w-full pl-10 pr-3.5 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-gold-500 focus:bg-ink-700 transition"
-                    />
-                  </div>
-                </div>
-
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="w-full mt-2 py-3.5 px-4 bg-gradient-to-r from-gold-400 to-gold-500 hover:from-gold-300 hover:to-gold-400 text-white font-bold rounded-xl text-xs shadow-md shadow-gold-500/20 flex items-center justify-center space-x-2 transition disabled:opacity-50"
-                >
-                  <span>{loading ? 'Creating Account...' : 'Sign Up & Start Ordering'}</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-              </form>
-            )}
-          </div>
+          <p className="text-xs text-stone-500">
+            Need help? Call <a href={SITE.phoneHref} className="text-stone-900 underline underline-offset-2">{SITE.phone}</a> or{' '}
+            <a href={SITE.whatsappHref} target="_blank" rel="noopener noreferrer" className="text-stone-900 underline underline-offset-2">WhatsApp us</a>.
+          </p>
         </div>
-      </div>
+      </main>
     </div>
   );
 };

@@ -25,6 +25,11 @@ const NAV = [
   ['#faq', 'FAQ'],
 ] as const;
 
+const DISHES = [
+  'Dal tadka', 'Paneer butter masala', 'Jeera rice', 'Hot phulkas', 'Rajma chawal', 'Mix veg sabzi',
+  'Aloo gobi', 'Kadhi pakoda', 'Chole', 'Fresh salad', 'Raita', 'Gulab jamun',
+];
+
 const STEPS = [
   { n: '01', title: 'Create your account', desc: 'Sign up in under a minute with your name, email and mobile number. Your personal meal dashboard is ready instantly.' },
   { n: '02', title: 'Pick your thali', desc: 'Choose a full or half thali, or any combo from the daily menu, for lunch or dinner. Order for today or plan ahead.' },
@@ -297,6 +302,18 @@ export default function PublicHomePage() {
             </motion.div>
           </div>
         </section>
+
+        {/* Marquee band (Render-style drift) */}
+        <div aria-hidden className="rd-marquee-wrap overflow-hidden border-b border-stone-200 bg-ink-900 py-4">
+          <div className="rd-marquee flex w-max gap-10 whitespace-nowrap text-[12px] uppercase text-stone-500">
+            {[...DISHES, ...DISHES].map((d, i) => (
+              <span key={i} className="flex items-center gap-10">
+                {d}
+                <span className="w-1.5 h-1.5 rounded-full bg-gold-500" />
+              </span>
+            ))}
+          </div>
+        </div>
 
         {/* Menu */}
         <section id="menu" aria-labelledby="menu-title" className="rd-reveal py-20 lg:py-28 border-b border-stone-200">

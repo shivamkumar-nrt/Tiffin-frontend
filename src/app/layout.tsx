@@ -7,6 +7,7 @@ import { ToastProvider } from '@/context/ToastContext';
 import { SidebarProvider } from '@/context/SidebarContext';
 import GlobalApiLoader from '@/components/GlobalApiLoader';
 import AppBackdrop from '@/components/AppBackdrop';
+import MotionEffects from '@/components/MotionEffects';
 import PushNotificationManager from '@/components/PushNotificationManager';
 
 const body = Inter({ subsets: ['latin'], variable: '--font-body', display: 'swap' });
@@ -74,6 +75,7 @@ export default function RootLayout({
           <AuthProvider>
             <SidebarProvider>
               <AppBackdrop />
+              <MotionEffects />
               <PushNotificationManager />
               <GlobalApiLoader />
               {children}
