@@ -58,7 +58,7 @@ export async function sendBroadcast(req: z.infer<typeof broadcastSchema>, adminE
         `📢 *${req.title}*\n` +
         `-----------------------------------------\n` +
         `${req.message}\n\n` +
-        `🍱 _Tiffin Service Management System_`;
+        `🍱 _NetDine_`;
       jobs.push(sendAutoWhatsAppMessage(phone, text));
       whatsAppLinks.push({
         userId: String(r.id),
