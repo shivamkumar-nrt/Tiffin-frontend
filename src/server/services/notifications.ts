@@ -7,6 +7,7 @@ import { broadcastHtml, sendEmail } from '../mail';
 import { sendAutoWhatsAppMessage } from '../whatsapp';
 import { broadcastSchema } from '../schemas';
 import { logAction } from './audit';
+import { customersWithDues, userBalance } from './balance';
 
 export async function sendBroadcast(req: z.infer<typeof broadcastSchema>, adminEmail: string) {
   if (!req.title.trim()) throw badRequest('Notification title / subject is required');
@@ -22,10 +23,7 @@ export async function sendBroadcast(req: z.infer<typeof broadcastSchema>, adminE
     recipients = [target];
     targetUserName = target.fullName;
   } else if (targetAudience === 'WITH_DUES') {
-    recipients = await prisma.user.findMany({
-      where: { status: 'ACTIVE', role: 'ROLE_EMPLOYEE', records: { some: { status: 'UNPAID' } } },
-      orderBy: { id: 'asc' },
-    });
+    recipients = (await customersWithDues({ activeOnly: true })).map((c) => c.user);
   } else {
     recipients = await prisma.user.findMany({
       where: { status: 'ACTIVE', role: 'ROLE_EMPLOYEE' },
@@ -104,7 +102,7 @@ export async function getMyNotifications(userEmail: string) {
   if (!user) return [];
   if (user.role === 'ROLE_ADMIN') return getBroadcastHistory();
 
-  const hasDues = (await prisma.tiffinRecord.count({ where: { userId: user.id, status: 'UNPAID' } })) > 0;
+  const hasDues = (await userBalance(user.id)) > 0;
   const or: Prisma.BroadcastNotificationWhereInput[] = [{ targetAudience: 'ALL' }, { targetUserId: user.id }];
   if (hasDues) or.push({ targetAudience: 'WITH_DUES' });
   const rows = await prisma.broadcastNotification.findMany({

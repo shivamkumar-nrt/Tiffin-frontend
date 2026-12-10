@@ -2,7 +2,7 @@ import { prisma } from '../db';
 import { notFound } from '../http';
 import { num } from '../serialize';
 import { today } from '../time';
-import { balancesFor, userBalance } from './balance';
+import { balancesFor, customersWithDues, userBalance } from './balance';
 import { getCurrentPrices, getMenuByDate } from './catalog';
 import { getMyInvoices } from './invoices';
 import { searchPayments } from './payments';
@@ -31,10 +31,7 @@ export async function getAdminDashboardStats() {
     prisma.tiffinRecord.count({ where: { serviceDate: now } }),
     prisma.payment.aggregate({ where: { status: 'SUCCESS' }, _sum: { amount: true } }),
     prisma.tiffinRecord.aggregate({ where: { serviceDate: now }, _sum: { chargedAmount: true } }),
-    prisma.tiffinRecord.aggregate({
-      where: { status: 'UNPAID', user: { role: 'ROLE_EMPLOYEE' } },
-      _sum: { chargedAmount: true },
-    }),
+    customersWithDues(),
     getCurrentPrices(),
     getMenuByDate(now),
     getRequests({ status: 'PENDING' }, first5),
@@ -47,7 +44,7 @@ export async function getAdminDashboardStats() {
     pendingRequests,
     approvedRequestsToday: totalTiffinsToday,
     totalTiffinsToday,
-    totalOutstandingDues: num(dues._sum.chargedAmount),
+    totalOutstandingDues: dues.reduce((a, d) => a + d.due, 0),
     totalRevenueCollected: num(revenue._sum.amount),
     todayRevenue: num(todayRev._sum.chargedAmount),
     currentFullPrice: prices.FULL,

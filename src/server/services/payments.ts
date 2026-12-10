@@ -10,6 +10,7 @@ import { daysInMonth, nowParts, parseDate, today } from '../time';
 import { createPaymentSchema, submitPaymentSchema } from '../schemas';
 import { sendNewPaymentAlertToAdmin, sendPaymentApprovalEmail, sendPaymentReminderEmail } from '../mail';
 import { logAction } from './audit';
+import { customersWithDues } from './balance';
 
 type Tx = Prisma.TransactionClient;
 type Paging = { page: number; size: number; skip: number; take: number };
@@ -28,12 +29,27 @@ function clip(s: string | null | undefined, max: number) {
   return s == null ? null : s.slice(0, max);
 }
 
-/** Marks all of the user's UNPAID records as paid by this payment and creates the invoice. */
+/**
+ * Marks the user's UNPAID records as paid by this payment, oldest first, but only as many
+ * as the money actually covers (all approved payments minus records already settled).
+ * A partial payment leaves the rest UNPAID. Then creates the invoice.
+ */
 async function settleRecordsAndCreateInvoice(tx: Tx, payment: { id: number; userId: number; amount: Prisma.Decimal; paymentNumber: string }, actor: string, userEmail: string) {
-  const unpaid = await tx.tiffinRecord.findMany({
-    where: { userId: payment.userId, status: 'UNPAID' },
-    orderBy: [{ serviceDate: 'asc' }, { id: 'asc' }],
-  });
+  const [allUnpaid, paidAgg, settledAgg] = await Promise.all([
+    tx.tiffinRecord.findMany({
+      where: { userId: payment.userId, status: 'UNPAID' },
+      orderBy: [{ serviceDate: 'asc' }, { id: 'asc' }],
+    }),
+    tx.payment.aggregate({ where: { userId: payment.userId, status: 'SUCCESS' }, _sum: { amount: true } }),
+    tx.tiffinRecord.aggregate({ where: { userId: payment.userId, status: 'BILLED_PAID' }, _sum: { chargedAmount: true } }),
+  ]);
+  let credit = (paidAgg._sum.amount ?? new Prisma.Decimal(0)).sub(settledAgg._sum.chargedAmount ?? new Prisma.Decimal(0));
+  const unpaid: typeof allUnpaid = [];
+  for (const r of allUnpaid) {
+    if (r.chargedAmount.gt(credit)) break;
+    credit = credit.sub(r.chargedAmount);
+    unpaid.push(r);
+  }
   if (unpaid.length > 0) {
     await tx.tiffinRecord.updateMany({
       where: { id: { in: unpaid.map((r) => r.id) } },
@@ -205,21 +221,10 @@ export function getReminderStatus() {
 }
 
 export async function sendBulkPaymentReminders(triggerSource: string) {
-  const grouped = await prisma.tiffinRecord.groupBy({
-    by: ['userId'],
-    where: { status: 'UNPAID' },
-    _sum: { chargedAmount: true },
-  });
-  const users = await prisma.user.findMany({ where: { id: { in: grouped.map((g) => g.userId) } } });
-  const byId = new Map(users.map((u) => [u.id, u]));
-  const totalDue = grouped.reduce((acc, g) => acc + num(g._sum.chargedAmount), 0);
+  const grouped = await customersWithDues();
+  const totalDue = grouped.reduce((acc, g) => acc + g.due, 0);
 
-  await Promise.allSettled(
-    grouped.map((g) => {
-      const u = byId.get(g.userId);
-      return u ? sendPaymentReminderEmail(u, num(g._sum.chargedAmount)) : Promise.resolve();
-    }),
-  );
+  await Promise.allSettled(grouped.map((g) => sendPaymentReminderEmail(g.user, g.due)));
 
   await logAction(
     'BULK_PAYMENT_REMINDER',
