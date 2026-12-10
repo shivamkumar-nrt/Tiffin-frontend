@@ -38,7 +38,7 @@ export async function sendEmail(to: string | null | undefined, subject: string, 
   }
   try {
     await t.sendMail({
-      from: { name: 'Tiffin Service System', address: process.env.SMTP_USERNAME! },
+      from: { name: 'NetDine', address: process.env.SMTP_USERNAME! },
       to: to.trim(),
       subject,
       html,
@@ -53,7 +53,7 @@ const wrap = (gradient: string, heading: string, body: string, footer: string) =
   `<div style="background: ${gradient}; padding: 15px 20px; border-radius: 8px; color: #ffffff; text-align: center;">` +
   `<h2 style="margin: 0; font-size: 20px;">${heading}</h2></div>` +
   body +
-  `<p style="font-size: 12px; color: #94a3b8; text-align: center;">Tiffin Management System &bull; ${footer}</p></div>`;
+  `<p style="font-size: 12px; color: #94a3b8; text-align: center;">NetDine &bull; ${footer}</p></div>`;
 
 const hello = (name: string) =>
   `<p style="font-size: 15px; color: #334155; margin-top: 20px;">Hello <b>${h(name)}</b>,</p>`;
@@ -67,7 +67,7 @@ export function broadcastHtml(title: string, message: string, user: User): strin
     `<div style="background: #f8fafc; border-left: 4px solid #ea580c; padding: 18px; border-radius: 6px; margin: 20px 0;">` +
     `<h3 style="margin: 0 0 10px 0; color: #0f172a; font-size: 16px;">${h(title)}</h3>` +
     `<p style="margin: 0; color: #334155; line-height: 1.6; white-space: pre-line;">${h(message)}</p></div>` +
-    `<p style="font-size: 12px; color: #94a3b8; text-align: center;">Tiffin Management System &bull; Official Notification</p></div>`
+    `<p style="font-size: 12px; color: #94a3b8; text-align: center;">NetDine &bull; Official Notification</p></div>`
   );
 }
 

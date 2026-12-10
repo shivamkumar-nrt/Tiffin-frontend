@@ -1,4 +1,4 @@
-// Tiffin System Service Worker for 100% Free Web Push & Phone Screen Notifications
+// NetDine Service Worker for 100% Free Web Push & Phone Screen Notifications
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
@@ -9,7 +9,7 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('push', (event) => {
-  let data = { title: 'Tiffin Service Notification', body: 'You have a new update in your Tiffin Portal.', icon: '/icon-192.png' };
+  let data = { title: 'NetDine', body: 'You have a new update in your NetDine account.', icon: '/brand/netdine-icon.png' };
   if (event.data) {
     try {
       data = event.data.json();
@@ -21,7 +21,7 @@ self.addEventListener('push', (event) => {
   const options = {
     body: data.body,
     icon: data.icon || 'https://cdn-icons-png.flaticon.com/512/3075/3075977.png',
-    badge: 'https://cdn-icons-png.flaticon.com/512/3075/3075977.png',
+    badge: '/brand/netdine-icon.png',
     vibrate: [200, 100, 200, 100, 200],
     data: {
       url: data.url || '/'

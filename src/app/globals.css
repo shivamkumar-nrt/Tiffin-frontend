@@ -45,9 +45,9 @@ h1[class], h2[class], h3[class], .font-display[class] {
   font-weight: 500;
 }
 
-/* Primary buttons: inverted (black on light, white on dark), square corners, and Render's
+/* Primary buttons (add .rd-accent to keep a solid purple button): inverted (black on light, white on dark), square corners, and Render's
    purple "wipe" on hover: a purple fill slides in from the left. */
-:is(button, a)[class~='bg-gold-500'],
+:is(button, a)[class~='bg-gold-500']:not(.rd-accent),
 :is(button, a)[class*='from-gold-'][class*='bg-gradient'] {
   background-color: rgb(var(--c-stone-900));
   background-image: linear-gradient(rgb(var(--c-gold-500)), rgb(var(--c-gold-500)));
@@ -60,17 +60,17 @@ h1[class], h2[class], h3[class], .font-display[class] {
   font-weight: 500;
   transition: background-size 300ms var(--ease-wipe), color 150ms, transform 150ms var(--ease-std);
 }
-:is(button, a)[class~='bg-gold-500']:hover:not(:disabled),
+:is(button, a)[class~='bg-gold-500']:not(.rd-accent):hover:not(:disabled),
 :is(button, a)[class*='from-gold-'][class*='bg-gradient']:hover:not(:disabled) {
   background-color: rgb(var(--c-stone-900));
   background-size: 100% 100%;
   color: #ffffff;
 }
-:is(button, a)[class~='bg-gold-500']:active:not(:disabled),
+:is(button, a)[class~='bg-gold-500']:not(.rd-accent):active:not(:disabled),
 :is(button, a)[class*='from-gold-'][class*='bg-gradient']:active:not(:disabled) {
   transform: scale(0.96);
 }
-:is(button, a)[class~='bg-gold-500'] *,
+:is(button, a)[class~='bg-gold-500']:not(.rd-accent) *,
 :is(button, a)[class*='from-gold-'][class*='bg-gradient'] * {
   color: inherit;
 }

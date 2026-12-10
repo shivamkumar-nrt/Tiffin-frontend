@@ -5,6 +5,8 @@ import { Invoice } from '@/types';
 import { invoiceService } from '@/services/api';
 import { X, Download, Printer, CheckCircle, FileText, Calendar, User, CreditCard } from 'lucide-react';
 import { format } from 'date-fns';
+import BrandLogo from '@/components/BrandLogo';
+import { SITE } from '@/lib/site';
 
 interface InvoiceModalProps {
   invoice: Invoice | null;
@@ -60,12 +62,12 @@ export const InvoiceModal: React.FC<InvoiceModalProps> = ({ invoice, onClose }) 
           {/* Header */}
           <div className="flex flex-col sm:flex-row justify-between items-start pb-6 border-b border-stone-200 gap-3">
             <div>
-              <h1 className="text-xl sm:text-2xl font-black text-gold-600 tracking-tight">TIFFIN SERVICE</h1>
-              <p className="text-xs text-stone-500 mt-0.5">Fresh & Nutritious Daily Meal Delivery</p>
-              <p className="text-[11px] text-stone-400">Admin Email: shivamstm01@gmail.com | Mobile: +91 9876543210</p>
+              <BrandLogo className="h-9 sm:h-10 w-auto" />
+              <p className="text-xs text-stone-500 mt-2">Home-style meals, delivered daily</p>
+              <p className="text-[11px] text-stone-400">{SITE.email} | {SITE.phone}</p>
             </div>
             <div className="text-left sm:text-right">
-              <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-gold-100 text-gold-800 mb-1">
+              <span className="inline-flex items-center px-2 py-0.5 rounded-sm text-[11px] font-medium bg-green-100 text-green-800 mb-1 uppercase">
                 <CheckCircle className="w-3.5 h-3.5 mr-1" /> PAID
               </span>
               <div className="text-xs sm:text-sm font-bold text-stone-900">{invoice.invoiceNumber}</div>

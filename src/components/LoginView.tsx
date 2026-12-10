@@ -4,7 +4,6 @@ import React, { useState } from 'react';
 import { useAuth } from '@/context/AuthContext';
 import { authService } from '@/services/api';
 import {
-  Utensils,
   User,
   Mail,
   Lock,
@@ -24,6 +23,7 @@ import { useToast } from '@/context/ToastContext';
 import Loader from '@/components/Loader';
 import ThaliShowcase from '@/components/ThaliShowcase';
 import ThemeToggle from '@/components/ThemeToggle';
+import BrandLogo from '@/components/BrandLogo';
 
 export const LoginView: React.FC = () => {
   const { login } = useAuth();
@@ -120,14 +120,8 @@ export const LoginView: React.FC = () => {
 
         {/* Top Brand Logo */}
         <div className="relative z-10 flex items-center justify-between">
-          <Link href="/" className="flex items-center space-x-2.5 sm:space-x-3 group">
-            <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-tr from-gold-500 to-gold-400 flex items-center justify-center text-white shadow-lg shadow-gold-500/30 group-hover:scale-105 transition">
-              <Utensils className="w-5 h-5 sm:w-6 sm:h-6" />
-            </div>
-            <div>
-              <h1 className="font-display text-lg sm:text-xl font-extrabold tracking-tight text-gold-900">TiffinSystem</h1>
-              <p className="text-[10px] sm:text-[11px] text-gold-700 font-medium">Daily Fresh Food & Account Portal</p>
-            </div>
+          <Link href="/" aria-label="NetDine home" className="flex items-center">
+            <BrandLogo className="h-9 sm:h-11 w-auto" priority />
           </Link>
 
           <Link

@@ -262,7 +262,7 @@ export const NotificationBell: React.FC = () => {
           <div className="px-3 pb-2">
             {!isAdmin ? (
               <button
-                onClick={() => openWhatsApp('919876543210', whatsappTemplates.userHelp())}
+                onClick={() => openWhatsApp('916201763368', whatsappTemplates.userHelp())}
                 className="w-full py-2 bg-gold-500 hover:bg-gold-400 text-white rounded-xl text-xs font-bold transition flex items-center justify-center space-x-2 shadow-sm cursor-pointer"
               >
                 <MessageCircle className="w-4 h-4" />

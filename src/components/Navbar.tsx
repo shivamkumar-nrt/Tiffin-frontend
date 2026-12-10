@@ -4,7 +4,6 @@ import React from 'react';
 import { useAuth } from '@/context/AuthContext';
 import { useSidebar } from '@/context/SidebarContext';
 import {
-  Utensils,
   LogOut,
   CreditCard,
   Menu,
@@ -15,6 +14,7 @@ import Link from 'next/link';
 import NotificationBell from '@/components/NotificationBell';
 import ExportMenu from '@/components/ExportMenu';
 import ThemeToggle from '@/components/ThemeToggle';
+import BrandLogo from '@/components/BrandLogo';
 
 export const Navbar: React.FC = () => {
   const { user, logout, isAdmin } = useAuth();
@@ -55,13 +55,8 @@ export const Navbar: React.FC = () => {
             )}
 
             <Link href={isAdmin ? '/admin' : '/user'} className="flex items-center space-x-2.5 group">
-              <div className="w-7 h-7 rounded-sm bg-stone-900 flex items-center justify-center text-ink-900 transition-colors duration-300 group-hover:bg-gold-500 group-hover:text-white">
-                <Utensils strokeWidth={2} className="w-4 h-4" />
-              </div>
               <div className="flex items-center gap-2.5">
-                <span className="text-[15px] font-medium tracking-[-0.02em] text-stone-900">
-                  Tiffin System
-                </span>
+                <BrandLogo className="h-8 w-auto" priority />
                 <span className="hidden sm:block text-[10px] uppercase text-stone-400 border-l border-stone-200 pl-2.5">
                   {isAdmin ? 'Admin Console' : 'Customer Portal'}
                 </span>

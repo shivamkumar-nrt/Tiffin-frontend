@@ -128,7 +128,7 @@ export const Sidebar: React.FC = () => {
                 </span>
                 <span>All systems operational</span>
               </div>
-              <p className="text-[10px] uppercase text-stone-400">Tiffin System v1.0</p>
+              <p className="text-[10px] uppercase text-stone-400">NetDine v1.0</p>
             </div>
           ) : (
             <div className="flex justify-center py-2" title="All systems operational">
@@ -193,7 +193,7 @@ export const Sidebar: React.FC = () => {
             </nav>
 
             <div className="p-4 border-t border-stone-200 text-[10px] uppercase text-stone-400 text-center">
-              Tiffin System &bull; Fast &bull; Secure &bull; Responsive
+              NetDine &bull; Fresh &bull; On time
             </div>
           </div>
         </div>

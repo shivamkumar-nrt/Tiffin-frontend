@@ -7,14 +7,118 @@ import { useAuth } from '@/context/AuthContext';
 import { comboService } from '@/services/api';
 import { ComboPackage } from '@/types';
 import {
-  Utensils, ArrowRight, Star, Phone, Mail, MapPin, Flame, Salad, Truck,
-  Receipt, Clock, Check, Menu, X, Sparkles,
+  ArrowRight, Phone, Mail, Clock, Check, Menu, X, ChefHat, Truck, Wallet, FileText,
+  BellRing, ClipboardList, Building2, GraduationCap, Briefcase, MessageCircle, Plus,
 } from 'lucide-react';
 import Loader from '@/components/Loader';
 import ThaliShowcase from '@/components/ThaliShowcase';
 import ThemeToggle from '@/components/ThemeToggle';
+import BrandLogo from '@/components/BrandLogo';
+import { SITE } from '@/lib/site';
 
-const glass = 'bg-ink-900/60 backdrop-blur-xl border border-gold-500/25 shadow-xl shadow-black/40';
+const EASE = [0.16, 1, 0.3, 1] as const;
+
+const NAV = [
+  ['#menu', 'Menu'],
+  ['#how-it-works', 'How it works'],
+  ['#features', 'Features'],
+  ['#faq', 'FAQ'],
+] as const;
+
+const STEPS = [
+  { n: '01', title: 'Create your account', desc: 'Sign up in under a minute with your name, email and mobile number. Your personal meal dashboard is ready instantly.' },
+  { n: '02', title: 'Pick your thali', desc: 'Choose a full or half thali, or any combo from the daily menu, for lunch or dinner. Order for today or plan ahead.' },
+  { n: '03', title: 'We cook and deliver', desc: 'Your order is confirmed by the kitchen, cooked fresh the same day and delivered hot within the meal window.' },
+  { n: '04', title: 'Pay monthly by UPI', desc: 'Every meal is added to your running balance. Pay any amount by UPI and get an instant PDF invoice.' },
+];
+
+const FEATURES = [
+  { icon: ChefHat, title: 'Cooked fresh, twice a day', desc: 'Home-style dal, sabzi, rice and phulkas prepared fresh for every lunch and dinner service — never reheated leftovers.' },
+  { icon: Truck, title: 'On-time lunch and dinner', desc: `Fixed delivery windows: lunch ${SITE.timings.lunch} and dinner ${SITE.timings.dinner}, ${SITE.timings.days.toLowerCase()}.` },
+  { icon: ClipboardList, title: 'Every meal on record', desc: 'A day-by-day consumption log shows exactly which tiffin you received and what it cost. No guesswork at month end.' },
+  { icon: Wallet, title: 'Running balance, partial payments', desc: 'See your outstanding balance live. Pay the full amount or part of it — your balance always reflects what you have paid.' },
+  { icon: FileText, title: 'Instant PDF invoices', desc: 'Each verified payment generates a downloadable tax invoice with itemised meals — ideal for office reimbursements.' },
+  { icon: BellRing, title: 'Reminders and alerts', desc: 'Get menu updates, payment confirmations and gentle month-end reminders by email, WhatsApp and push notifications.' },
+];
+
+const AUDIENCES = [
+  { icon: Briefcase, title: 'Working professionals', desc: 'Skip cooking after a long day. A balanced, home-style meal arrives at your desk or doorstep on schedule.' },
+  { icon: GraduationCap, title: 'Students and PG residents', desc: 'Affordable, filling thalis that taste like home, with half-thali options for lighter appetites.' },
+  { icon: Building2, title: 'Offices and teams', desc: 'One kitchen for the whole team. Admins approve requests, track daily consumption and export reports as PDF or CSV.' },
+];
+
+const FAQS = [
+  {
+    q: 'How do I order a tiffin from NetDine?',
+    a: 'Create a free account, open “Order Thali / Combo” from your dashboard, choose a full or half thali (or a combo) for lunch or dinner and submit. The kitchen confirms your request and the meal is added to your record.',
+  },
+  {
+    q: 'What are the delivery timings?',
+    a: `Lunch is delivered between ${SITE.timings.lunch} and dinner between ${SITE.timings.dinner}, ${SITE.timings.days.toLowerCase()}.`,
+  },
+  {
+    q: 'How does payment work?',
+    a: 'Instead of paying for every meal, each tiffin is added to your running balance. Pay by UPI whenever you like, submit the UTR / transaction reference, and once it is verified you receive a PDF invoice.',
+  },
+  {
+    q: 'Can I pay only part of my balance?',
+    a: 'Yes. Partial payments are supported — your outstanding balance is reduced by exactly the amount you paid, and the rest stays due.',
+  },
+  {
+    q: 'What is the difference between a full and a half thali?',
+    a: 'A full thali is a complete meal for a regular appetite; a half thali is a smaller portion at a lower price. The exact dishes for each package are listed in the menu above.',
+  },
+  {
+    q: 'Can I cancel an order?',
+    a: 'Yes. A request that is still pending can be cancelled from your dashboard before the kitchen approves it.',
+  },
+  {
+    q: 'Do you provide invoices for office reimbursement?',
+    a: 'Yes. Every verified payment generates an itemised PDF invoice with dates, thali type and amount, which you can download any time from “Payments & Invoices”.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${SITE.url}/#organization`,
+      name: SITE.name,
+      url: SITE.url,
+      logo: `${SITE.url}/brand/netdine-logo.png`,
+      email: SITE.email,
+      telephone: SITE.phone.replace(/\s/g, ''),
+      contactPoint: [{ '@type': 'ContactPoint', telephone: SITE.phone.replace(/\s/g, ''), contactType: 'customer service', availableLanguage: ['English', 'Hindi'] }],
+    },
+    {
+      '@type': 'FoodEstablishment',
+      '@id': `${SITE.url}/#kitchen`,
+      name: `${SITE.name} Tiffin Service`,
+      url: SITE.url,
+      image: `${SITE.url}/brand/og-image.png`,
+      description: SITE.description,
+      servesCuisine: ['Indian', 'North Indian', 'Home-style'],
+      telephone: SITE.phone.replace(/\s/g, ''),
+      email: SITE.email,
+      priceRange: '₹',
+      paymentAccepted: 'UPI, Cash',
+      openingHoursSpecification: [
+        { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: '12:00', closes: '14:30' },
+        { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: '19:30', closes: '21:30' },
+      ],
+      parentOrganization: { '@id': `${SITE.url}/#organization` },
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: FAQS.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+  ],
+};
+
+function Eyebrow({ children }: { children: React.ReactNode }) {
+  return <p className="text-[11px] uppercase text-gold-500">{children}</p>;
+}
 
 export default function PublicHomePage() {
   const { user, isAdmin } = useAuth();
@@ -22,6 +126,7 @@ export default function PublicHomePage() {
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState<'ALL' | 'FULL' | 'HALF'>('ALL');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   useEffect(() => {
     (async () => {
@@ -59,56 +164,44 @@ export default function PublicHomePage() {
   }, [loading]);
 
   const filteredCombos = combos.filter((c) => activeTab === 'ALL' || c.tiffinType === activeTab);
+  const portalHref = user ? (isAdmin ? '/admin' : '/user') : '/login';
 
   return (
-    <div className="min-h-screen text-stone-800 selection:bg-gold-300 selection:text-white overflow-x-hidden">
-      {/* Navbar */}
-      <motion.nav
+    <div className="min-h-screen text-stone-900 overflow-x-hidden">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+
+      {/* Navigation */}
+      <motion.header
         initial={{ y: -8, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-        className="sticky top-0 z-50 bg-ink-900/65 backdrop-blur-2xl border-b border-gold-200/70 shadow-sm shadow-gold-500/10"
+        transition={{ duration: 0.5, ease: EASE }}
+        className="sticky top-0 z-50 bg-ink-900/85 backdrop-blur-md border-b border-stone-200"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
-          <Link href="/" className="flex items-center space-x-3 group">
-            <motion.div
-              whileHover={{ scale: 1 }}
-              className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-tr from-gold-500 via-gold-400 to-gold-300 flex items-center justify-center text-white shadow-lg shadow-gold-500/40 border border-white/60"
-            >
-              <Utensils className="w-5 h-5 sm:w-6 sm:h-6 drop-shadow" />
-            </motion.div>
-            <div>
-              <span className="font-display font-extrabold text-xl sm:text-2xl text-gold-900 tracking-tight">
-                Tiffin<span className="text-gold-600">System</span>
-              </span>
-              <div className="text-[10px] sm:text-xs text-gold-700/80 font-bold uppercase tracking-widest">Ghar Jaisa Khana</div>
-            </div>
+        <nav aria-label="Main" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+          <Link href="/" aria-label="NetDine home" className="flex items-center">
+            <BrandLogo className="h-9 sm:h-10 w-auto" priority />
           </Link>
 
-          <div className="hidden md:flex items-center space-x-8 text-sm font-bold text-stone-600">
-            {[['#combos', 'Menu'], ['#experience', 'Gallery'], ['#how-it-works', 'Why Us']].map(([h, t]) => (
-              <a key={h} href={h} className="hover:text-gold-700 transition hover:-translate-y-0.5 transform">{t}</a>
+          <ul className="hidden md:flex items-center gap-1 text-sm text-stone-500">
+            {NAV.map(([h, t]) => (
+              <li key={h}>
+                <a href={h} className="rd-slide px-3 py-1.5 rounded-sm hover:text-stone-900">{t}</a>
+              </li>
             ))}
-          </div>
+          </ul>
 
-          <div className="hidden sm:flex items-center space-x-4">
+          <div className="hidden sm:flex items-center gap-2">
             <ThemeToggle />
             {user ? (
-              <Link
-                href={isAdmin ? '/admin' : '/user'}
-                className="px-6 py-2.5 bg-gradient-to-r from-gold-500 to-gold-400 text-white rounded-xl text-sm font-extrabold shadow-lg shadow-gold-500/30 flex items-center space-x-2 transition transform hover:scale-105 border border-white/50"
-              >
-                <span>Portal ({user.fullName.split(' ')[0]})</span>
+              <Link href={portalHref} className="px-4 h-9 bg-gold-500 text-white text-sm flex items-center gap-2">
+                <span>Open dashboard</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             ) : (
               <>
-                <Link href="/login" className="px-4 py-2 text-sm font-bold text-stone-600 hover:text-gold-800 transition">Sign In</Link>
-                <Link
-                  href="/login"
-                  className="px-6 py-2.5 bg-gradient-to-r from-gold-500 to-gold-400 text-white rounded-xl text-sm font-extrabold shadow-lg shadow-gold-500/30 flex items-center space-x-2 transition transform hover:scale-105 border border-white/50"
-                >
-                  <span>Order Now</span>
+                <Link href="/login" className="px-3 h-9 flex items-center text-sm text-stone-600 hover:text-stone-900">Sign in</Link>
+                <Link href="/register" className="px-4 h-9 bg-gold-500 text-white text-sm flex items-center gap-2">
+                  <span>Order now</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </>
@@ -116,314 +209,394 @@ export default function PublicHomePage() {
           </div>
 
           <ThemeToggle className="sm:hidden ml-auto mr-2" />
-          <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="md:hidden p-2 text-stone-700">
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          <button
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label="Toggle menu"
+            aria-expanded={mobileMenuOpen}
+            className="md:hidden p-2 text-stone-700"
+          >
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
-        </div>
+        </nav>
 
         {mobileMenuOpen && (
-          <div className="md:hidden border-t border-gold-200/70 bg-ink-900/90 backdrop-blur-xl px-4 py-4 space-y-3 text-sm font-bold text-stone-700">
-            <a href="#combos" onClick={() => setMobileMenuOpen(false)} className="block">Menu</a>
-            <a href="#experience" onClick={() => setMobileMenuOpen(false)} className="block">Gallery</a>
-            <a href="#how-it-works" onClick={() => setMobileMenuOpen(false)} className="block">Why Us</a>
-            <Link href={user ? (isAdmin ? '/admin' : '/user') : '/login'} className="block text-gold-700">
-              {user ? 'Open Portal' : 'Sign In / Order Now'}
+          <div className="md:hidden border-t border-stone-200 bg-ink-900 px-4 py-3 space-y-1 text-sm animate-in fade-in">
+            {NAV.map(([h, t]) => (
+              <a key={h} href={h} onClick={() => setMobileMenuOpen(false)} className="block px-2 py-2 text-stone-700">{t}</a>
+            ))}
+            <Link href={portalHref} className="block px-2 py-2 text-gold-500 font-medium">
+              {user ? 'Open dashboard' : 'Sign in / Order now'}
             </Link>
           </div>
         )}
-      </motion.nav>
+      </motion.header>
 
-      {/* Hero */}
-      <section className="relative z-10 pt-12 pb-20 lg:pt-20 lg:pb-28">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
+      <main>
+        {/* Hero */}
+        <section aria-labelledby="hero-title" className="relative border-b border-stone-200">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-16 lg:pt-24 lg:pb-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <motion.div
               initial={{ opacity: 0, y: 16, filter: 'blur(6px)' }}
               animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-              className="lg:col-span-6 space-y-7 text-center lg:text-left z-20"
+              transition={{ duration: 0.8, ease: EASE }}
+              className="lg:col-span-6 space-y-7 text-center lg:text-left"
             >
-              <div className={`inline-flex items-center space-x-2 px-5 py-2 rounded-full ${glass} text-gold-800 text-xs font-extrabold`}>
-                <Flame className="w-4 h-4 text-gold-600 animate-pulse" />
-                <span>100% Pure Desi Ghee & Fresh Cooking</span>
-              </div>
-
-              <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl font-medium text-stone-900 tracking-tight leading-[1.02]">
-                Taste The <br />
-                <span className="bg-clip-text text-transparent bg-gradient-to-r from-gold-600 via-gold-500 to-gold-500">
-                  Magic Of Home
-                </span>
+              <Eyebrow>Daily tiffin service · Lunch &amp; dinner</Eyebrow>
+              <h1 id="hero-title" className="font-display text-[44px] leading-[1.02] sm:text-6xl lg:text-7xl text-stone-900">
+                Home-style tiffin,
                 <br />
-                Delivered Hot.
+                <span className="text-gold-500">delivered every day.</span>
               </h1>
-
-              <p className="text-base sm:text-lg text-stone-600 max-w-xl mx-auto lg:mx-0 leading-relaxed font-medium">
-                Piping hot phulkas, rich paneer butter masala and homestyle dal at your doorstep. Zero hassle, zero cleanup, pure joy.
+              <p className="text-base sm:text-lg text-stone-500 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                NetDine brings fresh, ghar jaisa khana — dal, sabzi, rice and hot phulkas — to professionals, students
+                and offices. Order online, track every meal, and settle your monthly balance by UPI with instant PDF invoices.
               </p>
 
-              <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
-                <Link
-                  href="/login"
-                  className="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-gold-500 to-gold-400 text-white rounded-full text-base font-extrabold shadow-[0_12px_30px_-8px_rgba(138,5,255,0.7)] flex items-center justify-center space-x-2.5 transition-all transform hover:-translate-y-1 border border-white/60"
-                >
-                  <Utensils className="w-5 h-5" />
-                  <span>Start Your Subscription</span>
+              <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-1">
+                <Link href={user ? portalHref : '/register'} className="w-full sm:w-auto px-6 h-11 bg-gold-500 text-white text-sm flex items-center justify-center gap-2">
+                  <span>{user ? 'Go to my dashboard' : 'Start your tiffin plan'}</span>
+                  <ArrowRight className="w-4 h-4" />
                 </Link>
-                <a
-                  href="#combos"
-                  className={`w-full sm:w-auto px-8 py-4 ${glass} text-gold-800 rounded-full text-base font-bold flex items-center justify-center space-x-2.5 transition-all transform hover:-translate-y-1`}
-                >
-                  <Sparkles className="w-5 h-5" />
-                  <span>See Today&apos;s Menu</span>
+                <a href="#menu" className="w-full sm:w-auto px-6 h-11 border border-stone-300 hover:border-stone-900 text-sm text-stone-900 flex items-center justify-center rounded-sm transition-colors">
+                  View today&apos;s menu
                 </a>
               </div>
+
+              <ul className="flex flex-wrap justify-center lg:justify-start gap-x-6 gap-y-2 pt-2 text-[11px] uppercase text-stone-500">
+                {['Full & half thali', 'Pay monthly by UPI', 'PDF invoices'].map((t) => (
+                  <li key={t} className="flex items-center gap-1.5">
+                    <Check className="w-3.5 h-3.5 text-gold-500" /> {t}
+                  </li>
+                ))}
+              </ul>
             </motion.div>
 
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-              className="lg:col-span-6 relative z-20"
+              transition={{ duration: 0.9, delay: 0.15, ease: EASE }}
+              className="lg:col-span-6 relative"
             >
-              <div className="relative w-full h-[360px] sm:h-[480px] lg:h-[540px]">
+              <div className="relative w-full h-[340px] sm:h-[460px] lg:h-[520px]">
                 <ThaliShowcase />
-
-                <motion.div
-                  animate={{ y: [0, 10, 0] }}
-                  transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
-                  className={`absolute top-6 left-0 sm:left-4 z-30 ${glass} p-3 sm:p-4 rounded-2xl flex items-center space-x-3`}
-                >
-                  <div className="w-10 h-10 sm:w-12 sm:h-12 bg-gold-100 rounded-full flex items-center justify-center text-gold-700">
-                    <Truck className="w-5 h-5 sm:w-6 sm:h-6" />
-                  </div>
+                <div className="absolute top-6 left-0 sm:left-4 z-30 bg-ink-900 border border-stone-200 px-4 py-3 flex items-center gap-3">
+                  <Truck className="w-5 h-5 text-gold-500" />
                   <div>
-                    <p className="text-[11px] text-stone-500 font-bold">On-Time Delivery</p>
-                    <p className="text-sm text-gold-900 font-extrabold">Hot & Fresh Always</p>
+                    <p className="text-[10px] uppercase text-stone-400">Lunch window</p>
+                    <p className="text-sm text-stone-900 font-medium">{SITE.timings.lunch}</p>
                   </div>
-                </motion.div>
-
-                <motion.div
-                  animate={{ y: [0, -10, 0] }}
-                  transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 2 }}
-                  className={`absolute bottom-6 right-0 sm:right-2 z-30 ${glass} p-3 sm:p-4 rounded-2xl flex items-center space-x-3`}
-                >
-                  <div className="flex -space-x-2">
-                    {[1, 2, 3].map((n) => (
-                      <img key={n} src={`https://i.pravatar.cc/100?img=${n}`} className="w-9 h-9 rounded-full border-2 border-white" alt="Happy customer" />
-                    ))}
-                  </div>
+                </div>
+                <div className="absolute bottom-6 right-0 sm:right-2 z-30 bg-ink-900 border border-stone-200 px-4 py-3 flex items-center gap-3">
+                  <Clock className="w-5 h-5 text-gold-500" />
                   <div>
-                    <div className="flex items-center text-gold-600 text-xs font-bold"><Star className="w-3 h-3 fill-gold-500 text-gold-500 mr-0.5" /> 4.9</div>
-                    <p className="text-xs text-gold-900 font-extrabold">500+ Happy Diners</p>
+                    <p className="text-[10px] uppercase text-stone-400">Dinner window</p>
+                    <p className="text-sm text-stone-900 font-medium">{SITE.timings.dinner}</p>
                   </div>
-                </motion.div>
+                </div>
               </div>
             </motion.div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Menu */}
-      <section id="combos" className="rd-reveal relative z-20 py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-          <div className="text-center max-w-3xl mx-auto space-y-3">
-            <h2 className="font-display text-4xl sm:text-5xl font-extrabold text-gold-900 tracking-tight">
-              Explore Our <span className="text-gold-600">Daily Menu</span>
-            </h2>
-            <p className="text-sm sm:text-base text-stone-600">Choose from our carefully curated healthy thalis and combos.</p>
+        {/* Menu */}
+        <section id="menu" aria-labelledby="menu-title" className="rd-reveal py-20 lg:py-28 border-b border-stone-200">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+              <div className="space-y-3 max-w-2xl">
+                <Eyebrow>Menu &amp; pricing</Eyebrow>
+                <h2 id="menu-title" className="font-display text-4xl sm:text-5xl text-stone-900">Thalis and combos for every appetite</h2>
+                <p className="text-stone-500">
+                  Transparent per-meal pricing. Choose a full thali for a complete meal or a half thali for a lighter one —
+                  every package lists exactly what is included.
+                </p>
+              </div>
+              <div role="tablist" aria-label="Filter packages" className="inline-flex border border-stone-200 p-1 self-start lg:self-auto">
+                {(['ALL', 'FULL', 'HALF'] as const).map((tab) => (
+                  <button
+                    key={tab}
+                    role="tab"
+                    aria-selected={activeTab === tab}
+                    onClick={() => setActiveTab(tab)}
+                    className={`px-4 py-1.5 text-sm transition-colors ${
+                      activeTab === tab ? 'bg-stone-900 text-ink-900' : 'text-stone-500 hover:text-stone-900'
+                    }`}
+                  >
+                    {tab === 'ALL' ? 'All' : tab === 'FULL' ? 'Full thali' : 'Half thali'}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {loading ? (
+              <div className="py-16"><Loader text="Loading today's menu..." /></div>
+            ) : filteredCombos.length === 0 ? (
+              <p className="text-stone-500 py-10 border border-dashed border-stone-300 text-center">
+                Today&apos;s menu is being prepared. Please check back soon or call us at{' '}
+                <a href={SITE.phoneHref} className="text-stone-900 underline">{SITE.phone}</a>.
+              </p>
+            ) : (
+              <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-t border-l border-stone-200">
+                <AnimatePresence>
+                  {filteredCombos.map((combo) => (
+                    <motion.article
+                      key={combo.id}
+                      layout
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.3, ease: EASE }}
+                      className="group border-r border-b border-stone-200 p-6 sm:p-8 flex flex-col justify-between bg-ink-900 hover:bg-stone-50 transition-colors"
+                    >
+                      <div className="space-y-5">
+                        <div className="flex items-center justify-between">
+                          <span className="text-[11px] uppercase text-stone-500">{combo.tiffinType === 'FULL' ? 'Full thali' : 'Half thali'}</span>
+                          <span className="w-1.5 h-1.5 rounded-full bg-gold-500" />
+                        </div>
+                        <div>
+                          <h3 className="font-display text-2xl text-stone-900">{combo.name}</h3>
+                          {combo.description && <p className="text-sm text-stone-500 mt-1.5 leading-relaxed">{combo.description}</p>}
+                        </div>
+                        <p className="font-display text-5xl text-stone-900">
+                          <span className="text-2xl align-top mr-0.5">₹</span>
+                          {Number(combo.price).toFixed(0)}
+                          <span className="text-sm text-stone-400 ml-1">/ meal</span>
+                        </p>
+                        {combo.includedItems?.length ? (
+                          <ul className="space-y-2 border-t border-stone-200 pt-5">
+                            {combo.includedItems.map((dish, idx) => (
+                              <li key={idx} className="flex items-center gap-2.5 text-sm text-stone-700">
+                                <Check className="w-4 h-4 text-gold-500 shrink-0" />
+                                <span>{dish}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        ) : null}
+                      </div>
+                      <Link href={user ? portalHref : '/register'} className="mt-8 w-full h-10 bg-gold-500 text-white text-sm flex items-center justify-between px-4">
+                        <span>Order this thali</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </Link>
+                    </motion.article>
+                  ))}
+                </AnimatePresence>
+              </motion.div>
+            )}
           </div>
+        </section>
 
-          <div className="flex justify-center">
-            <div className={`flex p-1.5 rounded-2xl ${glass}`}>
-              {(['ALL', 'FULL', 'HALF'] as const).map((tab) => (
-                <button
-                  key={tab}
-                  onClick={() => setActiveTab(tab)}
-                  className={`px-5 sm:px-6 py-2.5 rounded-xl text-sm font-extrabold transition-all ${
-                    activeTab === tab
-                      ? 'bg-gradient-to-r from-gold-500 to-gold-400 text-white shadow-md shadow-gold-500/40'
-                      : 'text-stone-500 hover:text-gold-800'
-                  }`}
-                >
-                  {tab === 'ALL' ? 'All Packages' : tab === 'FULL' ? 'Full Thali' : 'Half Thali'}
-                </button>
+        {/* How it works */}
+        <section id="how-it-works" aria-labelledby="how-title" className="rd-reveal py-20 lg:py-28 border-b border-stone-200">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+            <div className="space-y-3 max-w-2xl">
+              <Eyebrow>How it works</Eyebrow>
+              <h2 id="how-title" className="font-display text-4xl sm:text-5xl text-stone-900">From sign-up to your first meal in four steps</h2>
+            </div>
+            <ol className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-t border-l border-stone-200">
+              {STEPS.map((s) => (
+                <li key={s.n} className="border-r border-b border-stone-200 p-6 sm:p-8 space-y-4 bg-ink-900">
+                  <span className="font-mono text-sm text-gold-500">{s.n}</span>
+                  <h3 className="font-display text-xl text-stone-900">{s.title}</h3>
+                  <p className="text-sm text-stone-500 leading-relaxed">{s.desc}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        {/* Features */}
+        <section id="features" aria-labelledby="features-title" className="rd-reveal py-20 lg:py-28 border-b border-stone-200">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+            <div className="space-y-3 max-w-2xl">
+              <Eyebrow>Why NetDine</Eyebrow>
+              <h2 id="features-title" className="font-display text-4xl sm:text-5xl text-stone-900">Good food, with none of the hisaab-kitaab hassle</h2>
+              <p className="text-stone-500">
+                A tiffin service is only as good as its consistency. NetDine pairs fresh daily cooking with a simple online
+                ledger, so you always know what you ate and what you owe.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-t border-l border-stone-200">
+              {FEATURES.map((f) => (
+                <div key={f.title} className="border-r border-b border-stone-200 p-6 sm:p-8 space-y-3 bg-ink-900 hover:bg-stone-50 transition-colors">
+                  <f.icon strokeWidth={1.5} className="w-6 h-6 text-gold-500" />
+                  <h3 className="font-display text-lg text-stone-900">{f.title}</h3>
+                  <p className="text-sm text-stone-500 leading-relaxed">{f.desc}</p>
+                </div>
               ))}
             </div>
           </div>
+        </section>
 
-          {loading ? (
-            <div className="py-16"><Loader text="Loading fresh kitchen menu..." /></div>
-          ) : filteredCombos.length === 0 ? (
-            <p className="text-center text-stone-500 py-10">Menu is being prepared. Please check back soon.</p>
-          ) : (
-            <motion.div layout className="flex flex-wrap justify-center gap-7 max-w-6xl mx-auto">
-              <AnimatePresence>
-                {filteredCombos.map((combo) => (
-                  <motion.div
-                    key={combo.id}
-                    layout
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, scale: 0.95 }}
-                    whileHover={{ y: -2 }}
-                    transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                    className="group w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.5rem)] max-w-sm rounded-[2rem] bg-gradient-to-b from-gold-300 via-gold-200 to-ink-900 p-[2px] shadow-xl shadow-gold-500/15 hover:shadow-2xl hover:shadow-gold-500/30 transition-all"
-                  >
-                    <div className="bg-ink-900/90 backdrop-blur rounded-[calc(2rem-2px)] p-6 sm:p-7 h-full flex flex-col justify-between relative overflow-hidden">
-                      <div className="absolute -top-20 -right-20 w-44 h-44 bg-gold-300/40 rounded-full blur-3xl group-hover:bg-gold-300/60 transition-colors duration-500" />
-                      <div className="space-y-5 relative z-10">
-                        <div className="text-center space-y-3">
-                          <span className="inline-block px-4 py-1.5 rounded-full text-[10px] uppercase tracking-widest font-extrabold bg-gold-100 text-gold-800 border border-gold-300/70">
-                            {combo.tiffinType} PACKAGE
-                          </span>
-                          <div className="font-display text-5xl font-extrabold text-gold-900 flex items-end justify-center">
-                            <span className="text-2xl text-gold-600 mr-1 pb-1">₹</span>
-                            {Number(combo.price).toFixed(0)}
-                            <span className="text-base text-stone-400 font-bold ml-1 pb-1">/meal</span>
-                          </div>
-                        </div>
-                        <div className="text-center border-t border-gold-200 pt-5">
-                          <h3 className="font-display text-2xl font-bold text-gold-900">{combo.name}</h3>
-                          {combo.description && <p className="text-sm text-stone-500 mt-2 leading-relaxed">{combo.description}</p>}
-                        </div>
-                        <div className="space-y-2">
-                          {combo.includedItems?.map((dish, idx) => (
-                            <div key={idx} className="flex items-center space-x-3 text-sm text-stone-700 bg-gold-50 p-2.5 rounded-xl border border-gold-100">
-                              <div className="w-6 h-6 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0">
-                                <Check className="w-3.5 h-3.5 text-green-600 stroke-[3]" />
-                              </div>
-                              <span className="font-bold">{dish}</span>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                      <Link
-                        href="/login"
-                        className="mt-7 relative z-10 w-full py-3.5 bg-gradient-to-r from-gold-500 to-gold-400 text-white rounded-2xl text-sm font-extrabold flex items-center justify-center space-x-2 transition-all shadow-lg shadow-gold-500/30 hover:shadow-xl hover:brightness-105"
-                      >
-                        <span>Order This Thali</span>
-                        <ArrowRight className="w-4 h-4" />
-                      </Link>
-                    </div>
-                  </motion.div>
-                ))}
-              </AnimatePresence>
-            </motion.div>
-          )}
-        </div>
-      </section>
-
-      {/* Gallery */}
-      <section id="experience" className="rd-reveal py-10 relative z-10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {[
-              'photo-1546833999-b9f581a1996d',
-              'photo-1617692855027-33b14f061079',
-              'photo-1626777552726-4a6b54c97e46',
-              'photo-1565557623262-b51c2513a641',
-            ].map((id, i) => (
-              <div key={id} className="overflow-hidden rounded-3xl border-4 border-white shadow-lg shadow-gold-500/20">
-                <img
-                  src={`https://images.unsplash.com/${id}?q=80&w=600&auto=format&fit=crop`}
-                  className="h-44 sm:h-52 w-full object-cover hover:scale-110 transition-transform duration-700"
-                  alt={`Delicious food ${i + 1}`}
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Why us */}
-      <section id="how-it-works" className="rd-reveal relative z-10 py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-          <h2 className="text-center font-display text-4xl sm:text-5xl font-extrabold text-gold-900 tracking-tight">
-            Why Choose <span className="text-gold-600">Us?</span>
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
-            {[
-              { icon: Salad, title: '100% Pure & Fresh', desc: 'No stale ingredients. We cook every morning and evening with fresh vegetables and pure desi ghee.' },
-              { icon: Clock, title: 'Punctual Delivery', desc: 'Never skip a meal or wait. Hot food is dispatched on precise schedules straight to your address.' },
-              { icon: Receipt, title: 'Digital Ledger & Invoices', desc: 'Track your consumption online and download PDF invoices for your reimbursements.' },
-            ].map((f, i) => (
-              <motion.div key={i} whileHover={{ y: -2 }} className={`${glass} p-8 rounded-[2rem] text-center space-y-4 hover:border-gold-400 transition-colors`}>
-                <div className="w-16 h-16 mx-auto bg-gradient-to-br from-gold-200 to-gold-100 text-gold-700 rounded-2xl flex items-center justify-center shadow-inner">
-                  <f.icon className="w-8 h-8" />
+        {/* Who it's for */}
+        <section aria-labelledby="audience-title" className="rd-reveal py-20 lg:py-28 border-b border-stone-200">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10">
+            <div className="lg:col-span-4 space-y-3">
+              <Eyebrow>Who it&apos;s for</Eyebrow>
+              <h2 id="audience-title" className="font-display text-4xl text-stone-900">A tiffin service built around your routine</h2>
+            </div>
+            <div className="lg:col-span-8 grid grid-cols-1 md:grid-cols-3 gap-px bg-stone-200 border border-stone-200">
+              {AUDIENCES.map((a) => (
+                <div key={a.title} className="bg-ink-900 p-6 space-y-3">
+                  <a.icon strokeWidth={1.5} className="w-5 h-5 text-stone-900" />
+                  <h3 className="font-display text-lg text-stone-900">{a.title}</h3>
+                  <p className="text-sm text-stone-500 leading-relaxed">{a.desc}</p>
                 </div>
-                <h3 className="font-display text-xl font-bold text-gold-900">{f.title}</h3>
-                <p className="text-sm text-stone-600">{f.desc}</p>
-              </motion.div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* CTA */}
-      <section className="rd-reveal relative z-10 py-20 overflow-hidden bg-gradient-to-r from-gold-400 via-gold-300 to-gold-300">
-        <div className="absolute -top-24 -left-16 w-72 h-72 rounded-full bg-ink-900/40 blur-3xl" />
-        <div className="absolute -bottom-24 -right-10 w-80 h-80 rounded-full bg-gold-500/30 blur-3xl" />
-        <div className="max-w-5xl mx-auto px-4 text-center space-y-7 relative z-10">
-          <h2 className="font-display text-4xl sm:text-6xl font-extrabold tracking-tight text-white">Craving Good Food?</h2>
-          <p className="text-lg sm:text-xl text-white/80 max-w-2xl mx-auto font-bold">
-            Join 500+ others and upgrade your daily meals today.
-          </p>
-          <Link
-            href="/login"
-            className="inline-flex px-10 py-4 bg-ink-850 text-gold-900 rounded-full text-lg font-extrabold shadow-2xl shadow-gold-700/30 transition transform hover:scale-105 items-center space-x-3"
-          >
-            <span>Order Your First Tiffin</span>
-            <ArrowRight className="w-5 h-5" />
-          </Link>
-        </div>
-      </section>
+        {/* Gallery */}
+        <section aria-label="Food gallery" className="rd-reveal py-16 border-b border-stone-200">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-stone-200 border border-stone-200">
+              {[
+                ['photo-1546833999-b9f581a1996d', 'Indian thali with dal, sabzi, rice and roti'],
+                ['photo-1617692855027-33b14f061079', 'Bowl of home-style dal tadka'],
+                ['photo-1626777552726-4a6b54c97e46', 'Fresh paneer curry served for lunch'],
+                ['photo-1565557623262-b51c2513a641', 'North Indian curry with rice'],
+              ].map(([id, alt]) => (
+                <div key={id} className="overflow-hidden bg-ink-900">
+                  <img
+                    src={`https://images.unsplash.com/${id}?q=80&w=600&auto=format&fit=crop`}
+                    className="h-44 sm:h-56 w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-105"
+                    alt={alt}
+                    loading="lazy"
+                    width={600}
+                    height={400}
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* FAQ */}
+        <section id="faq" aria-labelledby="faq-title" className="rd-reveal py-20 lg:py-28 border-b border-stone-200">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10">
+            <div className="lg:col-span-4 space-y-3">
+              <Eyebrow>FAQ</Eyebrow>
+              <h2 id="faq-title" className="font-display text-4xl text-stone-900">Frequently asked questions</h2>
+              <p className="text-sm text-stone-500">
+                Still have a question? Call{' '}
+                <a href={SITE.phoneHref} className="text-stone-900 underline underline-offset-2">{SITE.phone}</a> or message us on{' '}
+                <a href={SITE.whatsappHref} target="_blank" rel="noopener noreferrer" className="text-stone-900 underline underline-offset-2">WhatsApp</a>.
+              </p>
+            </div>
+            <dl className="lg:col-span-8 border-t border-stone-200">
+              {FAQS.map((f, i) => {
+                const open = openFaq === i;
+                return (
+                  <div key={f.q} className="border-b border-stone-200">
+                    <dt>
+                      <button
+                        onClick={() => setOpenFaq(open ? null : i)}
+                        aria-expanded={open}
+                        className="w-full flex items-center justify-between gap-6 py-5 text-left text-stone-900 hover:text-gold-500 transition-colors"
+                      >
+                        <span className="font-medium">{f.q}</span>
+                        <Plus className={`w-4 h-4 shrink-0 transition-transform duration-300 ${open ? 'rotate-45' : ''}`} />
+                      </button>
+                    </dt>
+                    <dd
+                      className={`grid transition-[grid-template-rows] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
+                    >
+                      <p className="overflow-hidden text-sm text-stone-500 leading-relaxed pr-10">
+                        <span className="block pb-5">{f.a}</span>
+                      </p>
+                    </dd>
+                  </div>
+                );
+              })}
+            </dl>
+          </div>
+        </section>
+
+        {/* CTA */}
+        <section aria-labelledby="cta-title" className="rd-reveal bg-stone-900">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-24 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+            <div className="space-y-3 max-w-2xl">
+              <p className="text-[11px] uppercase text-gold-300">Start today</p>
+              <h2 id="cta-title" className="font-display text-4xl sm:text-5xl text-ink-900">Tomorrow&apos;s lunch is one sign-up away.</h2>
+              <p className="text-stone-400">Create your free NetDine account, pick a thali and let us handle the cooking.</p>
+            </div>
+            <div className="flex flex-col sm:flex-row gap-3">
+              <Link
+                href={user ? portalHref : '/register'}
+                className="rd-accent px-6 h-11 bg-gold-500 hover:bg-gold-400 text-white text-sm flex items-center justify-center gap-2 rounded-sm transition-colors"
+              >
+                <span>{user ? 'Open dashboard' : 'Create free account'}</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <a
+                href={SITE.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-6 h-11 border border-stone-600 hover:border-ink-900 text-ink-900 text-sm flex items-center justify-center gap-2 rounded-sm transition-colors"
+              >
+                <MessageCircle className="w-4 h-4" />
+                <span>WhatsApp us</span>
+              </a>
+            </div>
+          </div>
+        </section>
+      </main>
 
       {/* Footer */}
-      <footer className="relative z-10 bg-ink-900/70 backdrop-blur-xl text-stone-600 text-xs py-12 border-t border-gold-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-9">
-          <div className="space-y-3">
-            <div className="flex items-center space-x-2 text-gold-900 font-display font-extrabold text-lg">
-              <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-gold-500 to-gold-300 flex items-center justify-center text-white shadow-md shadow-gold-500/30">
-                <Utensils className="w-4 h-4" />
-              </div>
-              <span>TiffinSystem</span>
-            </div>
-            <p className="text-[11px] leading-relaxed">
-              Wholesome home-cooked daily meals with digital ordering, running ledger statements and instant PDF invoices.
+      <footer className="bg-ink-900 text-stone-500 text-sm">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 md:grid-cols-12 gap-10">
+          <div className="md:col-span-4 space-y-4">
+            <BrandLogo className="h-9 w-auto" />
+            <p className="text-sm leading-relaxed max-w-xs">
+              Home-style tiffin service with online ordering, a running meal ledger, UPI payments and instant PDF invoices.
             </p>
           </div>
 
-          <div className="space-y-2.5">
-            <div className="font-bold text-gold-900 text-xs uppercase tracking-wider">Quick Navigation</div>
-            <ul className="space-y-2 text-[11px]">
-              <li><a href="#combos" className="hover:text-gold-700 transition">Menu & Daily Combos</a></li>
-              <li><a href="#experience" className="hover:text-gold-700 transition">Food Gallery</a></li>
-              <li><a href="#how-it-works" className="hover:text-gold-700 transition">Why Choose Us</a></li>
-              <li><Link href="/login" className="hover:text-gold-700 transition">Sign In / Sign Up</Link></li>
+          <nav aria-label="Footer" className="md:col-span-2 space-y-3">
+            <p className="text-[11px] uppercase text-stone-400">Explore</p>
+            <ul className="space-y-2">
+              {NAV.map(([h, t]) => (
+                <li key={h}><a href={h} className="hover:text-stone-900 transition-colors">{t}</a></li>
+              ))}
+              <li><Link href="/login" className="hover:text-stone-900 transition-colors">Sign in</Link></li>
+            </ul>
+          </nav>
+
+          <div className="md:col-span-3 space-y-3">
+            <p className="text-[11px] uppercase text-stone-400">Delivery timings</p>
+            <ul className="space-y-2">
+              <li className="flex justify-between gap-4"><span>Lunch</span><span className="text-stone-900">{SITE.timings.lunch}</span></li>
+              <li className="flex justify-between gap-4"><span>Dinner</span><span className="text-stone-900">{SITE.timings.dinner}</span></li>
+              <li className="flex justify-between gap-4"><span>Days</span><span className="text-stone-900">{SITE.timings.days}</span></li>
             </ul>
           </div>
 
-          <div className="space-y-2.5">
-            <div className="font-bold text-gold-900 text-xs uppercase tracking-wider">Meal & Delivery Timings</div>
-            <ul className="space-y-2 text-[11px]">
-              <li className="flex justify-between border-b border-gold-100 pb-1"><span>Lunch Delivery:</span><span className="text-gold-900 font-bold">12:00 PM – 2:30 PM</span></li>
-              <li className="flex justify-between border-b border-gold-100 pb-1"><span>Dinner Delivery:</span><span className="text-gold-900 font-bold">07:30 PM – 9:30 PM</span></li>
-              <li className="flex justify-between"><span>Service Days:</span><span className="text-gold-700 font-bold">Monday to Sunday</span></li>
+          <address className="md:col-span-3 space-y-3 not-italic">
+            <p className="text-[11px] uppercase text-stone-400">Contact</p>
+            <ul className="space-y-2">
+              <li>
+                <a href={SITE.phoneHref} className="flex items-center gap-2 hover:text-stone-900 transition-colors">
+                  <Phone className="w-4 h-4" /> {SITE.phone}
+                </a>
+              </li>
+              <li>
+                <a href={SITE.whatsappHref} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-stone-900 transition-colors">
+                  <MessageCircle className="w-4 h-4" /> WhatsApp
+                </a>
+              </li>
+              <li>
+                <a href={`mailto:${SITE.email}`} className="flex items-center gap-2 hover:text-stone-900 transition-colors">
+                  <Mail className="w-4 h-4" /> {SITE.email}
+                </a>
+              </li>
             </ul>
-          </div>
-
-          <div className="space-y-2.5">
-            <div className="font-bold text-gold-900 text-xs uppercase tracking-wider">Kitchen & Support</div>
-            <ul className="space-y-2 text-[11px]">
-              <li className="flex items-center space-x-2"><Mail className="w-3.5 h-3.5 text-gold-600" /><span>shivamstm01@gmail.com</span></li>
-              <li className="flex items-center space-x-2"><Phone className="w-3.5 h-3.5 text-gold-600" /><span>+91 9876543210</span></li>
-              <li className="flex items-center space-x-2"><MapPin className="w-3.5 h-3.5 text-gold-600" /><span>Daily Fast Doorstep Delivery</span></li>
-            </ul>
-          </div>
+          </address>
         </div>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 pt-5 border-t border-gold-100 text-center text-[10px] text-stone-400">
-          © {new Date().getFullYear()} TiffinSystem. All rights reserved. Crafted with ❤️ for healthy home-cooked food.
+        <div className="border-t border-stone-200">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row justify-between gap-2 text-xs">
+            <span>© {new Date().getFullYear()} NetDine. All rights reserved.</span>
+            <span className="font-mono uppercase text-[11px]">Fresh · On time · Paperless</span>
+          </div>
         </div>
       </footer>
     </div>
