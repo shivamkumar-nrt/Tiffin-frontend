@@ -59,7 +59,7 @@ export const Navbar: React.FC = () => {
                 <Utensils className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
               <div>
-                <span className="text-lg sm:text-xl font-bold bg-gradient-to-r from-gold-600 to-amber-600 bg-clip-text text-transparent">
+                <span className="text-lg sm:text-xl font-bold bg-gradient-to-r from-gold-600 to-gold-600 bg-clip-text text-transparent">
                   Tiffin<span className="text-stone-800">System</span>
                 </span>
                 <span className="block text-[9px] sm:text-[10px] tracking-wider uppercase font-semibold text-stone-400">

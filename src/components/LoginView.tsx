@@ -116,12 +116,12 @@ export const LoginView: React.FC = () => {
       <div className="lg:col-span-7 bg-gradient-to-br from-gold-200/80 via-ink-900/50 to-gold-100/80 backdrop-blur-sm p-4 sm:p-6 lg:p-10 flex flex-col justify-between relative overflow-hidden min-h-0 text-stone-800">
         {/* Ambient Glows */}
         <div className="absolute -top-32 -left-32 w-96 h-96 bg-gold-300/50 rounded-full blur-3xl pointer-events-none"></div>
-        <div className="absolute -bottom-32 -right-32 w-96 h-96 bg-amber-300/40 rounded-full blur-3xl pointer-events-none"></div>
+        <div className="absolute -bottom-32 -right-32 w-96 h-96 bg-gold-300/40 rounded-full blur-3xl pointer-events-none"></div>
 
         {/* Top Brand Logo */}
         <div className="relative z-10 flex items-center justify-between">
           <Link href="/" className="flex items-center space-x-2.5 sm:space-x-3 group">
-            <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-tr from-gold-500 to-amber-400 flex items-center justify-center text-white shadow-lg shadow-gold-500/30 group-hover:scale-105 transition">
+            <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-tr from-gold-500 to-gold-400 flex items-center justify-center text-white shadow-lg shadow-gold-500/30 group-hover:scale-105 transition">
               <Utensils className="w-5 h-5 sm:w-6 sm:h-6" />
             </div>
             <div>
@@ -141,13 +141,13 @@ export const LoginView: React.FC = () => {
         {/* Center Showcase Content (Hidden on small mobile, visible on lg) */}
         <div className="relative z-10 my-2 lg:my-3 space-y-3 lg:space-y-4 max-w-xl hidden lg:flex lg:flex-col flex-1 min-h-0">
           <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-ink-900/70 border border-gold-200 text-gold-700 text-xs font-bold backdrop-blur-md">
-            <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+            <Sparkles className="w-3.5 h-3.5 text-gold-400" />
             <span>Pure, Fresh & Home-Style Meals</span>
           </div>
 
           <h2 className="font-display text-3xl lg:text-4xl font-extrabold tracking-tight text-gold-900 leading-tight">
             Delicious Daily Meals, <br />
-            <span className="bg-gradient-to-r from-gold-600 via-gold-500 to-amber-500 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-gold-600 via-gold-500 to-gold-500 bg-clip-text text-transparent">
               Managed Seamlessly.
             </span>
           </h2>

@@ -93,7 +93,7 @@ export default function AdminDashboardPage() {
   return (
     <div className="space-y-6">
       {/* Top Banner */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-gradient-to-r from-gold-300 via-gold-400 to-amber-500 border border-white/70 rounded-2xl p-6 text-white shadow-lg shadow-gold-500/20">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-gradient-to-r from-gold-300 via-gold-400 to-gold-500 border border-white/70 rounded-2xl p-6 text-white shadow-lg shadow-gold-500/20">
         <div>
           <h1 className="text-2xl font-black tracking-tight">Admin Overview</h1>
           <p className="text-white/70 text-xs mt-1">

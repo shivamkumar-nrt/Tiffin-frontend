@@ -249,7 +249,7 @@ export default function AdminPaymentsPage() {
           <div>
             <div className="flex items-center space-x-2">
               <span className={`px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider ${
-                isReminderWindow ? 'bg-amber-400 text-white' : 'bg-gold-500/30 text-gold-800'
+                isReminderWindow ? 'bg-gold-500 text-white' : 'bg-gold-500/30 text-gold-800'
               }`}>
                 {isReminderWindow ? '⚡ 25th-30th Reminder Active' : 'Monthly Reminder Schedule'}
               </span>

@@ -406,7 +406,7 @@ export default function AdminNotificationsPage() {
                   </div>
                 </div>
                 <div className="p-2.5 bg-ink-800/80 rounded-xl border border-stone-700/60 flex items-center space-x-2">
-                  <Bell className="w-4 h-4 text-amber-400 shrink-0" />
+                  <Bell className="w-4 h-4 text-gold-300 shrink-0" />
                   <div className="min-w-0">
                     <div className="text-[11px] font-bold text-stone-200">In-App & Push</div>
                     <div className="text-[10px] text-gold-400">Live on Bell & Screen</div>

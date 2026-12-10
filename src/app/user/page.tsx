@@ -127,7 +127,7 @@ export default function UserDashboardPage() {
 
       {/* Monthly Payment Settlement Reminder Banner (25th - 30th/31st of month) */}
       {isReminderPeriod && hasDues && (
-        <div className="bg-gradient-to-r from-amber-500 via-gold-500 to-amber-600 rounded-2xl p-4 sm:p-5 text-white shadow-lg shadow-gold-500/20 border border-amber-300 animate-in fade-in slide-in-from-top-3 duration-200">
+        <div className="bg-gradient-to-r from-gold-500 via-gold-500 to-gold-600 rounded-2xl p-4 sm:p-5 text-white shadow-lg shadow-gold-500/20 border border-gold-300 animate-in fade-in slide-in-from-top-3 duration-200">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-start space-x-3">
               <div className="p-2.5 bg-white/20 backdrop-blur-md rounded-xl shrink-0">
@@ -163,7 +163,7 @@ export default function UserDashboardPage() {
       )}
 
       {/* Welcome Banner */}
-      <div className="bg-gradient-to-r from-gold-300 via-gold-400 to-amber-500 border border-white/70 rounded-2xl p-6 text-white shadow-lg shadow-gold-500/20 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div className="bg-gradient-to-r from-gold-300 via-gold-400 to-gold-500 border border-white/70 rounded-2xl p-6 text-white shadow-lg shadow-gold-500/20 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-2xl font-black tracking-tight">Welcome to Tiffin Portal</h1>
           <p className="text-white/70 text-xs mt-1">

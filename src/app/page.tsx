@@ -128,7 +128,7 @@ export default function PublicHomePage() {
 
               <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl font-extrabold text-gold-900 tracking-tight leading-[1.05]">
                 Taste The <br />
-                <span className="bg-clip-text text-transparent bg-gradient-to-r from-gold-600 via-gold-500 to-amber-500">
+                <span className="bg-clip-text text-transparent bg-gradient-to-r from-gold-600 via-gold-500 to-gold-500">
                   Magic Of Home
                 </span>
                 <br />
@@ -338,7 +338,7 @@ export default function PublicHomePage() {
       </section>
 
       {/* CTA */}
-      <section className="relative z-10 py-20 overflow-hidden bg-gradient-to-r from-gold-400 via-gold-300 to-amber-300">
+      <section className="relative z-10 py-20 overflow-hidden bg-gradient-to-r from-gold-400 via-gold-300 to-gold-300">
         <div className="absolute -top-24 -left-16 w-72 h-72 rounded-full bg-ink-900/40 blur-3xl" />
         <div className="absolute -bottom-24 -right-10 w-80 h-80 rounded-full bg-gold-500/30 blur-3xl" />
         <div className="max-w-5xl mx-auto px-4 text-center space-y-7 relative z-10">

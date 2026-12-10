@@ -151,7 +151,7 @@ export default function UserInvoicesPage() {
     <div className="space-y-6">
       {/* Monthly Settlement Banner (25th - 30th) */}
       {isReminderPeriod && (
-        <div className="bg-gradient-to-r from-amber-500 via-gold-500 to-amber-600 rounded-2xl p-4 text-white shadow-lg shadow-gold-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="bg-gradient-to-r from-gold-500 via-gold-500 to-gold-600 rounded-2xl p-4 text-white shadow-lg shadow-gold-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center space-x-3">
             <div className="p-2 bg-white/20 rounded-xl">
               <Bell className="w-5 h-5 text-white animate-bounce" />
